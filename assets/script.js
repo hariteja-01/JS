@@ -1,22 +1,60 @@
 const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
+const random=(min,max)=>min+Math.random()*(max-min);
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 // Opening
-$('#openSurprise').onclick=()=>{const opening=$('#opening');opening.classList.add('gone');opening.setAttribute('aria-hidden','true');opening.inert=true;document.body.classList.remove('locked');$('#openSurprise').blur();burst(90);setTimeout(()=>$('#celebration').scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth'}),350)};
+$('#openSurprise').onclick=()=>{if($('#opening').classList.contains('gone'))return;const opening=$('#opening');opening.classList.add('gone');opening.setAttribute('aria-hidden','true');opening.inert=true;document.body.classList.remove('locked');$('#openSurprise').blur();burst(90);setTimeout(()=>$('#celebration').scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth'}),350)};
 // Scroll reveal + progress
 const obs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});$$('.reveal').forEach(x=>obs.observe(x));
-addEventListener('scroll',()=>{$('#progress').style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%'});
-// Generative soft instrumental: user-initiated only
-let audioCtx, playing=false, musicTimer, master;
-function note(freq,t,d=.9){if(!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+.08);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(master);o.start(t);o.stop(t+d+.1)}
-function musicLoop(){if(!playing)return;const now=audioCtx.currentTime, seq=[[261.6,329.6,392],[220,277.2,329.6],[174.6,261.6,349.2],[196,246.9,392]];seq.forEach((ch,i)=>ch.forEach((n,j)=>note(n,now+i*1.6+j*.08,1.4)));musicTimer=setTimeout(musicLoop,6400)}
-$('#music').onclick=async()=>{if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=.55;master.connect(audioCtx.destination)}if(audioCtx.state==='suspended')await audioCtx.resume();playing=!playing;$('#music').classList.toggle('playing',playing);$('#music').textContent=playing?'❚❚':'♫';$('#music').setAttribute('aria-pressed',String(playing));$('#music').setAttribute('aria-label',playing?'Pause romantic music':'Play romantic music');if(playing)musicLoop();else{clearTimeout(musicTimer);audioCtx.suspend()}};
-// candles
-let blown=false;function blow(){if(blown)return;blown=true;$('#cake').classList.add('out');$('#wish').classList.add('show');burst(130);$('#micStatus').textContent='Your wish is on its way ✨'}
-$('#tapBlow').onclick=blow;$('#micBlow').onclick=async()=>{try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});$('#micStatus').textContent='Now gently blow toward your phone…';const c=new AudioContext(),src=c.createMediaStreamSource(stream),an=c.createAnalyser();an.fftSize=256;src.connect(an);const data=new Uint8Array(an.frequencyBinCount);let start=Date.now();const detect=()=>{an.getByteFrequencyData(data);const avg=data.reduce((a,b)=>a+b,0)/data.length;if(avg>45){stream.getTracks().forEach(t=>t.stop());c.close();blow()}else if(Date.now()-start<10000)requestAnimationFrame(detect);else{$('#micStatus').textContent='Try again, or use “Tap to blow”.';stream.getTracks().forEach(t=>t.stop());c.close()}};detect()}catch(e){$('#micStatus').textContent='Microphone unavailable — “Tap to blow” works beautifully too.'}};
+// Optional generative soft instrumental: user-initiated only, never autoplayed.
+let audioCtx, playing=false, musicTimer, master, musicPausedByVisibility=false, musicWasPlayingBeforeMic=false;
+function ensureMusic(){
+ if(audioCtx)return;
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass)throw new Error('Web Audio is unavailable');
+ audioCtx=new AudioContextClass();master=audioCtx.createGain();master.gain.value=.42;master.connect(audioCtx.destination);
+}
+function note(freq,t,d=.9){if(!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.03,t+.08);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(master);o.start(t);o.stop(t+d+.1)}
+function musicLoop(){if(!playing)return;const now=audioCtx.currentTime,seq=[[261.6,329.6,392],[220,277.2,349.2],[174.6,261.6,349.2],[196,246.9,392]];seq.forEach((ch,i)=>ch.forEach((n,j)=>note(n,now+i*1.6+j*.08,1.4)));musicTimer=setTimeout(musicLoop,6400)}
+function updateMusicButton(){
+ $('#music').classList.toggle('playing',playing);$('#music').textContent=playing?'❚❚':'♫';$('#music').setAttribute('aria-pressed',String(playing));$('#music').setAttribute('aria-label',playing?'Pause romantic music':'Play romantic music');
+}
+function pauseMusic(){if(!playing)return;playing=false;clearTimeout(musicTimer);if(audioCtx&&audioCtx.state==='running')audioCtx.suspend().catch(()=>{});updateMusicButton()}
+async function resumeMusic(){try{ensureMusic();if(audioCtx.state==='suspended')await audioCtx.resume();if(playing)return;playing=true;updateMusicButton();musicLoop()}catch(error){playing=false;updateMusicButton();$('#music').title='Audio is unavailable in this browser'}}
+$('#music').onclick=()=>{if(playing)pauseMusic();else resumeMusic()};
+window.addEventListener('birthday:mic-start',()=>{musicWasPlayingBeforeMic=playing;if(playing)pauseMusic()});
+window.addEventListener('birthday:mic-end',event=>{if(!event.detail?.completed&&musicWasPlayingBeforeMic)resumeMusic();musicWasPlayingBeforeMic=false});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){musicPausedByVisibility=true;pauseMusic()}else if(!document.hidden&&musicPausedByVisibility){musicPausedByVisibility=false;resumeMusic()}});
+window.addEventListener('pagehide',()=>{pauseMusic();if(audioCtx&&audioCtx.state!=='closed')audioCtx.close().catch(()=>{});audioCtx=null;master=null});
+
+// Candles: the microphone module emits a real birthday:blow event; tap remains a graceful fallback.
+let blown=false,blowTimeout=0,wishSparkleTimers=[];
+function sparkleWish(){
+ const host=$('#wishSparkles');if(!host||reducedMotion.matches)return;
+ for(let i=0;i<30;i+=1){const mote=document.createElement('i');mote.style.setProperty('--x',`${random(-150,150)}px`);mote.style.setProperty('--delay',`${random(0,.7)}s`);mote.style.setProperty('--duration',`${random(2.1,3.4)}s`);mote.style.setProperty('--size',`${random(2,5)}px`);host.append(mote);wishSparkleTimers.push(setTimeout(()=>mote.remove(),4300))}
+}
+function completeBlow(){
+ $('#cake').classList.add('out');$('#wish').classList.add('show');$('#wish').setAttribute('aria-hidden','false');$('#micStatus').textContent='Your wish is on its way ✨';sparkleWish();
+}
+function blow(source='tap'){
+ if(blown)return;blown=true;pauseMusic();$('#cake').classList.add('breathing');document.body.classList.add('wish-made');$('#micStatus').textContent='Your wish is on its way ✨';$('#micBlow').disabled=true;$('#tapBlow').disabled=true;
+ if(reducedMotion.matches){completeBlow();return}clearTimeout(blowTimeout);blowTimeout=setTimeout(completeBlow,1450);
+}
+$('#tapBlow').onclick=()=>blow('tap');
+window.addEventListener('birthday:blow',event=>blow(event.detail?.source||'microphone'));
+window.addEventListener('pagehide',()=>{clearTimeout(blowTimeout);wishSparkleTimers.forEach(clearTimeout);wishSparkleTimers=[]});
+
 function burst(n=60){if(reducedMotion.matches)return;const colors=['#e8c675','#fff1bf','#efb5b7','#8da3ad'];for(let i=0;i<n;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=colors[i%colors.length];c.style.animationDelay=Math.random()*.8+'s';c.style.animationDuration=2.2+Math.random()*2+'s';document.body.append(c);setTimeout(()=>c.remove(),5000)}}
-// balloons
+// Balloons: organic motion is CSS-driven; each pop releases a tiny local heart burst.
 const bmsgs=["You are my favourite person.","I'm your biggest cheerleader.","Your dreams matter to me.","Thank you for being my home.","Here's to a lifetime of togetherness."];
-$$('.balloon').forEach((b,i)=>b.onclick=()=>{b.classList.add('popped');$('#balloonNote').animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:500});$('#balloonNote').textContent=bmsgs[i];tinyHearts(7)});
+function burstHeartsAt(x,y,count=8){
+ if(reducedMotion.matches)return;const host=$('#balloonSet'),rect=host.getBoundingClientRect();
+ for(let i=0;i<count;i+=1){const heart=document.createElement('i');heart.className='heart-burst';heart.textContent='♥';heart.style.left=`${x-rect.left}px`;heart.style.top=`${y-rect.top}px`;heart.style.setProperty('--dx',`${random(-70,70)}px`);heart.style.setProperty('--dy',`${random(-95,-35)}px`);heart.style.setProperty('--delay',`${random(0,.12)}s`);heart.style.setProperty('--size',`${random(9,18)}px`);host.append(heart);setTimeout(()=>heart.remove(),1300)}
+}
+$$('.balloon').forEach((b,i)=>b.addEventListener('click',event=>{
+ b.classList.add('popped');$('#balloonNote').animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:500});$('#balloonNote').textContent=bmsgs[i];const rect=b.getBoundingClientRect();burstHeartsAt(event.clientX||rect.left+rect.width/2,event.clientY||rect.top+rect.height/2,9);
+}));
 function tinyHearts(n=10){if(reducedMotion.matches)return;for(let i=0;i<n;i++){let h=document.createElement('i');h.className='heart';h.textContent='♥';h.style.left=Math.random()*100+'%';h.style.bottom='-30px';h.style.fontSize=10+Math.random()*22+'px';h.style.animationDelay=Math.random()*2+'s';$('#finale').append(h);setTimeout(()=>h.remove(),8000)}}
+const featuredNarrow=()=>innerWidth<650;
 // Our five real memories — in the exact order and with the exact captions.
 const memories=[
  {src:'images/01-best-hug.jpg',caption:'Best Hug infront of camera 😍',emoji:'😍',alt:'Jagan and Samhitha sharing a warm hug in front of a painted street scene',orientation:'portrait',width:960,height:1280},
@@ -27,7 +65,6 @@ const memories=[
 ];
 const gallery=$('#memoryGallery'),img=$('#memoryImg'),stage=$('#photoStage'),polaroid=$('#polaroid'),caption=$('#photoCaption'),photoNumber=$('#photoNumber'),dots=$('#photoDots'),thumbnails=$('#photoThumbnails'),galleryHint=$('#galleryHint'),lightbox=$('#photoLightbox'),lightboxImg=$('#lightboxImg'),lightboxCaption=$('#lightboxCaption'),lightboxIndex=$('#lightboxIndex');
 const emojiFiles={'😍':'1f60d','❣️':'2763','😁':'1f601','😌':'1f60c','😘':'1f618'};
-const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const pad=n=>String(n).padStart(2,'0');
 let currentMemory=0,galleryVisible=false,touchStart=null,suppressStageClickUntil=0;
 
@@ -68,12 +105,13 @@ function showMemory(index,animate=true){
  const activeThumb=thumbnails.children[currentMemory];
  thumbnails.scrollTo({left:activeThumb.offsetLeft-(thumbnails.clientWidth-activeThumb.offsetWidth)/2,behavior:reducedMotion.matches?'auto':'smooth'});
  if(lightbox.open)updateLightbox();
- if(animate&&!reducedMotion.matches&&img.animate)img.animate([{opacity:.35,transform:'scale(1.012)'},{opacity:1,transform:'scale(1)'}],{duration:420,easing:'ease-out'});
+ if(animate&&!reducedMotion.matches&&img.animate){img.animate([{opacity:.25,transform:'scale(1.035)',filter:'blur(5px)'},{opacity:1,transform:'scale(1)',filter:'blur(0)'}],{duration:680,easing:'cubic-bezier(.2,.8,.2,1)'});polaroid.animate([{transform:'rotate(-.7deg) scale(.985)'},{transform:'rotate(-.7deg) scale(1)'}],{duration:680,easing:'cubic-bezier(.2,.8,.2,1)'})}
 }
 
+function syncModalLock(){document.body.classList.toggle('modal-open',Boolean(document.querySelector('.note-modal.show,.letter-modal.show'))||lightbox.open)}
 function openLightbox(){
  updateLightbox();
- if(typeof lightbox.showModal==='function'){lightbox.showModal();document.body.classList.add('lightbox-open')}
+ if(typeof lightbox.showModal==='function'){lightbox.showModal();document.body.classList.add('lightbox-open');syncModalLock();if(!reducedMotion.matches&&lightbox.animate)lightbox.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'})}
  else window.location.href=memories[currentMemory].src;
 }
 
@@ -81,13 +119,13 @@ buildGalleryControls();showMemory(0,false);
 $('#prevPhoto').addEventListener('click',()=>showMemory(currentMemory-1));
 $('#nextPhoto').addEventListener('click',()=>showMemory(currentMemory+1));
 stage.addEventListener('click',()=>{if(Date.now()>=suppressStageClickUntil)openLightbox()});
-function closeLightbox(){if(lightbox.open)lightbox.close();document.body.classList.remove('lightbox-open')}
+function closeLightbox(){if(lightbox.open)lightbox.close();document.body.classList.remove('lightbox-open');syncModalLock()}
 $('#closeLightbox').addEventListener('click',closeLightbox);
 $('#lightboxPrev').addEventListener('click',()=>showMemory(currentMemory-1));
 $('#lightboxNext').addEventListener('click',()=>showMemory(currentMemory+1));
 lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeLightbox()});
-lightbox.addEventListener('cancel',()=>document.body.classList.remove('lightbox-open'));
-lightbox.addEventListener('close',()=>document.body.classList.remove('lightbox-open'));
+lightbox.addEventListener('cancel',()=>{document.body.classList.remove('lightbox-open');syncModalLock()});
+lightbox.addEventListener('close',()=>{document.body.classList.remove('lightbox-open');syncModalLock()});
 
 stage.addEventListener('touchstart',event=>{if(event.touches.length!==1)return;touchStart={x:event.touches[0].clientX,y:event.touches[0].clientY}},{passive:true});
 stage.addEventListener('touchmove',event=>{if(!touchStart||!event.cancelable)return;const dx=event.touches[0].clientX-touchStart.x,dy=event.touches[0].clientY-touchStart.y;if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy))event.preventDefault()},{passive:false});
@@ -106,14 +144,68 @@ document.addEventListener('keydown',event=>{
  const active=document.activeElement;if(active&&(active.matches('input,textarea,select')||active.isContentEditable))return;
  if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();showMemory(currentMemory+(event.key==='ArrowRight'?1:-1))}
 });
-// reasons
+// Ten little reasons — original copy, richer stagger and accessible flip state.
 const reasons=["Your intelligence and the way your mind works.","Your determination to achieve your dreams.","Your dedication towards your responsibilities.","Your ability to make ordinary conversations interesting.","Your caring heart, even when you don't express everything.","Your courage to keep moving forward.","The way you make me feel included in your world.","Your ambition inspires me.","Your little silly moments that make me smile.","Simply because you are YOU, and I wouldn't trade you for anyone."];
-$('#reasonGrid').innerHTML=reasons.map((r,i)=>`<div class="flip reveal" tabindex="0" role="button"><div class="flip-inner"><div class="flip-face"><div class="num">${String(i+1).padStart(2,'0')}</div><div class="tap">Tap to reveal</div></div><div class="flip-face flip-back">${r}</div></div></div>`).join('');$$('.flip').forEach(x=>{obs.observe(x);x.onclick=()=>x.classList.toggle('open');x.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')x.click()}});
-// notes
+$('#reasonGrid').innerHTML=reasons.map((r,i)=>`<div class="flip reveal" style="--i:${i}" tabindex="0" role="button" aria-pressed="false" aria-label="Reveal reason ${i+1}"><div class="flip-inner"><div class="flip-face"><div class="num">${String(i+1).padStart(2,'0')}</div><div class="tap">Tap to reveal</div></div><div class="flip-face flip-back">${r}</div></div></div>`).join('');
+$$('.flip').forEach(x=>{obs.observe(x);x.addEventListener('click',()=>{const open=x.classList.toggle('open');x.setAttribute('aria-pressed',String(open))});x.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();x.click()}})});
+
+// Seven folded love notes — original copy, unfolding paper and individual reveals.
 const notes=["If life gives you a thousand reasons to give up, I'll remind you of the one reason to keep going.","You don't have to be strong every single day. You can always be yourself with me.","I don't just want to celebrate your birthdays. I want to celebrate all your ordinary days too.","Your happiness will always be one of my favourite priorities.","Even on the busiest days, I hope you remember that someone is waiting to hear about your day.","Let's keep growing, laughing, travelling and making memories together.","My favourite place isn't a location. It's wherever I get to be with you."];
-const positions=[[62,225,-10],[145,235,8],[98,175,4],[45,145,-6],[150,135,12],[85,95,-12],[135,75,5]];$('#noteChips').innerHTML=notes.map((_,i)=>`<button class="note-chip" style="left:${positions[i][0]}px;top:${positions[i][1]}px;transform:rotate(${positions[i][2]}deg)">Note ${i+1}</button>`).join('');$$('.note-chip').forEach((n,i)=>n.onclick=()=>{n.classList.add('opened');$('#noteText').textContent=notes[i];$('#noteModal').classList.add('show')});$('#closeNote').onclick=()=>$('#noteModal').classList.remove('show');$('#noteModal').onclick=e=>{if(e.target===e.currentTarget)$('#closeNote').click()};
-// bucket
-const dreams=[['✈️','More beautiful trips together.'],['🗺️','Exploring new places.'],['🌅','Watching sunsets by the sea.'],['🏆',"Celebrating each other's achievements."],['🏡','Building our little world.'],['♡','Growing old together, still teasing each other.']];$('#bucketList').innerHTML=dreams.map(d=>`<div class="dream card reveal" role="button" tabindex="0"><div class="dream-icon">${d[0]}</div><p>${d[1]}</p><div class="check">✓</div></div>`).join('');$$('.dream').forEach(d=>{obs.observe(d);d.onclick=()=>d.classList.toggle('done');d.onkeydown=e=>e.key==='Enter'&&d.click()});
-// letter
-function openLetter(){$('#letterModal').classList.add('show');burst(45)}$('#openLetter').onclick=openLetter;$('#letterEnvelope').onclick=openLetter;$('#letterEnvelope').onkeydown=e=>e.key==='Enter'&&openLetter();$('#closeLetter').onclick=()=>$('#letterModal').classList.remove('show');$('#letterModal').onclick=e=>{if(e.target===e.currentTarget)$('#closeLetter').click()};
-$('#celebrateAgain').onclick=()=>{burst(180);tinyHearts(28)};setInterval(()=>{if($('#finale').getBoundingClientRect().top<innerHeight)tinyHearts(1)},1500);
+const positions=[[62,225,-10],[145,235,8],[98,175,4],[45,145,-6],[150,135,12],[85,95,-12],[135,75,5]];
+const noteModal=$('#noteModal');noteModal.setAttribute('role','dialog');noteModal.setAttribute('aria-modal','true');noteModal.setAttribute('aria-label','A little love note');
+$('#noteChips').innerHTML=notes.map((_,i)=>`<button class="note-chip" type="button" aria-label="Open love note ${i+1}" style="left:${positions[i][0]}px;top:${positions[i][1]}px;transform:rotate(${positions[i][2]}deg)">Note ${i+1}</button>`).join('');
+function openNote(index){const chip=$$('.note-chip')[index];chip.classList.add('opened');$('#noteText').textContent=notes[index];noteModal.classList.add('show');syncModalLock();if(!reducedMotion.matches&&noteModal.querySelector('.paper').animate)noteModal.querySelector('.paper').animate([{opacity:0,transform:'perspective(900px) rotateX(-18deg) scaleY(.82)'},{opacity:1,transform:'perspective(900px) rotateX(0) scaleY(1)'}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)'})}
+function closeNote(){noteModal.classList.remove('show');syncModalLock()}
+$$('.note-chip').forEach((note,index)=>note.addEventListener('click',()=>openNote(index)));
+$('#closeNote').addEventListener('click',closeNote);noteModal.addEventListener('click',event=>{if(event.target===noteModal)closeNote()});
+
+// Our next chapter — every original dream remains, with glowing promise feedback.
+const dreams=[['✈️','More beautiful trips together.'],['🗺️','Exploring new places.'],['🌅','Watching sunsets by the sea.'],['🏆',"Celebrating each other's achievements."],['🏡','Building our little world.'],['♡','Growing old together, still teasing each other.']];
+$('#bucketList').innerHTML=dreams.map((d,i)=>`<div class="dream card reveal" style="--i:${i}" role="button" tabindex="0" aria-pressed="false"><div class="dream-icon">${d[0]}</div><p>${d[1]}</p><div class="check">✓</div></div>`).join('');
+$$('.dream').forEach(dream=>{obs.observe(dream);dream.addEventListener('click',()=>{const done=dream.classList.toggle('done');dream.setAttribute('aria-pressed',String(done));if(done){dream.classList.add('just-promised');setTimeout(()=>dream.classList.remove('just-promised'),900)}});dream.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();dream.click()}})});
+
+// The letter — original words untouched; the envelope and paper now unfold cinematically.
+const letterModal=$('#letterModal'),letterEnvelope=$('#letterEnvelope');letterModal.setAttribute('role','dialog');letterModal.setAttribute('aria-modal','true');letterModal.setAttribute('aria-label','A letter from Samhitha');
+function openLetter(){
+ if(letterModal.classList.contains('show')||letterEnvelope.classList.contains('opening'))return;
+ letterEnvelope.classList.add('opening');
+ setTimeout(()=>{letterModal.classList.add('show');syncModalLock();[...letterModal.querySelector('.letter-paper').children].forEach((child,index)=>child.style.setProperty('--i',index));burst(45);if(!reducedMotion.matches&&letterModal.querySelector('.letter-paper').animate)letterModal.querySelector('.letter-paper').animate([{opacity:0,transform:'perspective(1200px) rotateX(-12deg) translateY(35px) scale(.96)'},{opacity:1,transform:'perspective(1200px) rotateX(0) translateY(0) scale(1)'}],{duration:850,easing:'cubic-bezier(.16,1,.3,1)'})},reducedMotion.matches?0:520);
+}
+function closeLetter(){letterModal.classList.remove('show');letterEnvelope.classList.remove('opening');syncModalLock()}
+$('#openLetter').addEventListener('click',openLetter);letterEnvelope.addEventListener('click',openLetter);letterEnvelope.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openLetter()}});$('#closeLetter').addEventListener('click',closeLetter);letterModal.addEventListener('click',event=>{if(event.target===letterModal)closeLetter()});
+document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;if(noteModal.classList.contains('show'))closeNote();else if(letterModal.classList.contains('show'))closeLetter()});
+
+// Cinematic hero light and restrained parallax.
+const heroParticles=$('#heroParticles');
+for(let i=0;i<(featuredNarrow()?12:18);i+=1){const mote=document.createElement('i');mote.style.setProperty('--x',`${random(2,98)}%`);mote.style.setProperty('--y',`${random(8,92)}%`);mote.style.setProperty('--size',`${random(1,3)}px`);mote.style.setProperty('--duration',`${random(7,14)}s`);mote.style.setProperty('--delay',`${random(-12,0)}s`);mote.style.setProperty('--drift',`${random(-35,35)}px`);heroParticles.append(mote)}
+new IntersectionObserver(entries=>{heroParticles.classList.toggle('in-view',entries[0].isIntersecting)},{threshold:.2}).observe($('#hero'));
+let pointerFrame=0,scrollFrame=0;
+document.addEventListener('pointermove',event=>{if(reducedMotion.matches||event.pointerType==='touch'||pointerFrame)return;pointerFrame=requestAnimationFrame(()=>{pointerFrame=0;const x=(event.clientX/innerWidth-.5)*10,y=(event.clientY/innerHeight-.5)*8;document.body.style.setProperty('--parallax-x',`${x}px`);document.body.style.setProperty('--parallax-y',`${y}px`);$('#hero').style.setProperty('--pointer-x',`${event.clientX/innerWidth*100}%`);$('#hero').style.setProperty('--pointer-y',`${event.clientY/innerHeight*100}%`)})},{passive:true});
+function updateScrollUi(){const max=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=`${max>0?clamp(scrollY/max,0,1)*100:0}%`;if(!reducedMotion.matches)document.body.style.setProperty('--scroll-shift',`${Math.min(scrollY*.025,28)}px`);else document.body.style.removeProperty('--scroll-shift');scrollFrame=0}
+function clamp(value,min,max){return Math.max(min,Math.min(max,value))}
+addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScrollUi)},{passive:true});updateScrollUi();
+
+// Finale ambience only runs while the section is visible.
+const finale=$('#finale'),finalePetals=$('#finalePetals');
+for(let i=0;i<(innerWidth<650?8:12);i+=1){const petal=document.createElement('i');petal.className='finale-petal';petal.style.setProperty('--x',`${random(4,96)}%`);petal.style.setProperty('--duration',`${random(10,18)}s`);petal.style.setProperty('--delay',`${random(-18,0)}s`);petal.style.setProperty('--drift',`${random(-70,70)}px`);petal.style.setProperty('--size',`${random(6,12)}px`);finalePetals.append(petal)}
+let finaleVisible=false,finaleHeartTimer=0;
+new IntersectionObserver(entries=>{finaleVisible=entries[0].isIntersecting;finale.classList.toggle('finale-awake',finaleVisible);clearInterval(finaleHeartTimer);if(finaleVisible&&!reducedMotion.matches)finaleHeartTimer=setInterval(()=>tinyHearts(1),2400)},{threshold:.28}).observe(finale);
+
+// One canvas engine, one animation loop, carefully staged reveals.
+const stageClasses=['stage-night','stage-heart','stage-fireworks','stage-romance','stage-message','stage-final'];
+function resetCelebrationStages(){stageClasses.forEach(name=>finale.classList.remove(name));finale.classList.remove('celebration-complete');$$('.heart',finale).forEach(heart=>heart.remove());clearInterval(finaleHeartTimer)}
+window.addEventListener('birthday:celebration-stage',event=>{
+ const stage=event.detail.stage;
+ if(stage==='night')finale.classList.add('stage-night');
+ else if(stage==='heart')finale.classList.add('stage-heart');
+ else if(stage==='fireworks')finale.classList.add('stage-fireworks');
+ else if(stage==='romance')finale.classList.add('stage-romance');
+ else if(stage==='message'){finale.classList.add('stage-message');$('#celebrationStatus').textContent='One lifetime. A million memories. Endless reasons to choose you.'}
+ else if(stage==='finale'){finale.classList.add('stage-final');$('#celebrationStatus').textContent='Happy Birthday, My Love!'}
+ else if(stage==='complete'){finale.classList.add('celebration-complete');$('#celebrationStatus').textContent='Happy Birthday, My Love! Forever yours, Samhitha.'}
+});
+$('#celebrateAgain').addEventListener('click',()=>{
+ const second=document.body.classList.contains('celebrating');document.body.classList.add('celebrating');resetCelebrationStages();finale.scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'start'});$('#celebrationStatus').textContent=second?'Again and again, always you.':'A little universe of us…';
+ if(window.BirthdayCelebration)window.BirthdayCelebration.start(second?'finale':'grand');else{finale.classList.add('stage-message','stage-final');if(!reducedMotion.matches){burst(180);tinyHearts(28)}}
+});
+window.addEventListener('pagehide',()=>{clearInterval(finaleHeartTimer);window.BirthdayCelebration?.stop()});
