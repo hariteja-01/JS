@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#071225" />
+<meta name="description" content="A little universe of love, laughter and favourite memories — made by Samhitha for Jagan." />
+<meta property="og:title" content="Our Little World — For Jagan, With Love" />
+<meta property="og:description" content="Five photographs. A thousand feelings. One beautiful us." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="images/01-best-hug.jpg" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preload" as="font" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" type="font/woff2" crossorigin />
+<link rel="preload" as="font" href="assets/fonts/dm-sans-latin-400-normal.woff2" type="font/woff2" crossorigin />
+<link rel="preload" as="font" href="assets/fonts/great-vibes-latin-400-normal.woff2" type="font/woff2" crossorigin />
+<link rel="preload" as="image" href="images/01-best-hug.jpg" fetchpriority="high" />
+<title>Our Little World — For Jagan, With Love</title>
+
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="locked">
+<div class="stars"></div><div class="progress" id="progress"></div>
+<button class="music" id="music" aria-label="Play romantic music" title="Play / pause music">♫</button>
+<nav class="nav-dots" aria-label="Jump to section"><a href="#celebration"></a><a href="#balloons"></a><a href="#memories"></a><a href="#reasons"></a><a href="#hero"></a><a href="#notes"></a><a href="#chapter"></a><a href="#letter"></a><a href="#finale"></a></nav>
+<section id="opening">
+ <div class="opening-copy"><div class="envelope"></div><div class="eyebrow">A little universe made just for you</div><h1>Someone very special has a birthday today...</h1><p class="lead">Are you ready to discover what your wife has made for you?</p><button class="btn" id="openSurprise">Open Your Surprise ❤️</button></div>
+</section>
+<main>
+<section id="celebration">
+ <div class="section-no reveal">01 · Make a wish</div><h2 class="title reveal">Happy Birthday, <span class="script">My Love! ❤️</span></h2><p class="lead reveal">Close your eyes, make a wish, and blow out the candles.</p>
+ <div class="cake reveal" id="cake"><div class="plate"></div><div class="tier"></div><div class="icing"></div><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div></div>
+ <div class="btn-row reveal"><button class="btn" id="micBlow">Use my breath ✨</button><button class="btn ghost" id="tapBlow">Tap to blow</button></div><p class="small" id="micStatus">Your microphone is only used to detect a gentle blow.</p>
+ <p class="lead wish-message" id="wish">May every dream you carry in your heart find its way into reality. You deserve all the beautiful things life has to offer.</p>
+</section>
+<section id="balloons">
+ <div class="section-no reveal">02 · Tiny truths</div><h2 class="title reveal">Pop the <span class="script">balloons</span></h2><p class="lead reveal">Five little reminders, waiting for your touch.</p>
+ <div class="balloons reveal" id="balloonSet"><button class="balloon" aria-label="Pop balloon 1"></button><button class="balloon" aria-label="Pop balloon 2"></button><button class="balloon" aria-label="Pop balloon 3"></button><button class="balloon" aria-label="Pop balloon 4"></button><button class="balloon" aria-label="Pop balloon 5"></button></div><div class="balloon-note" id="balloonNote">Tap a balloon to begin…</div>
+</section>
+<section id="memories" aria-labelledby="memoriesTitle">
+ <div class="section-no reveal">03 · Our little world</div>
+ <h2 class="title reveal" id="memoriesTitle">Photo <span class="script">memories</span></h2>
+ <p class="lead reveal">Some moments become memories. Some people become home. You became both.</p>
+ <div class="gallery reveal" id="memoryGallery" role="region" aria-roledescription="carousel" aria-label="Our five photo memories">
+  <div class="gallery-glow" aria-hidden="true"></div>
+  <div class="polaroid" id="polaroid">
+   <span class="photo-tape" aria-hidden="true"></span>
+   <button class="photo-stage" id="photoStage" type="button" aria-label="Open memory 1 in full screen">
+    <img id="memoryImg" src="images/01-best-hug.jpg" alt="Jagan and Samhitha sharing a warm hug in front of a painted street scene" width="960" height="1280" fetchpriority="high" decoding="async" />
+    <span class="photo-shade" aria-hidden="true"></span>
+    <span class="expand-hint" aria-hidden="true">View photo <span>↗</span></span>
+    <span class="photo-number" id="photoNumber" aria-hidden="true">01 / 05</span>
+   </button>
+   <div class="photo-caption" id="photoCaption" aria-live="polite">Best Hug infront of camera 😍</div>
+  </div>
+  <div class="gallery-controls">
+   <button class="btn ghost gallery-arrow" id="prevPhoto" type="button" aria-label="Previous memory"><span aria-hidden="true">←</span><span class="control-text">Previous</span></button>
+   <div class="gallery-progress">
+    <div class="dots" id="photoDots" role="group" aria-label="Choose a memory"></div>
+    <p id="galleryHint">Memory 1 of 5</p>
+   </div>
+   <button class="btn ghost gallery-arrow" id="nextPhoto" type="button" aria-label="Next memory"><span class="control-text">Next</span><span aria-hidden="true">→</span></button>
+  </div>
+  <div class="filmstrip" id="photoThumbnails" role="group" aria-label="All five memories"></div>
+  <p class="gallery-tip">Swipe, use <kbd>←</kbd> <kbd>→</kbd>, or choose a photograph below. Tap a photo to see it larger.</p>
+ </div>
+</section>
+<section id="reasons">
+ <div class="section-no reveal">04 · Ten little reasons</div><h2 class="title reveal">Why you are my <span class="script">favourite human</span></h2><p class="lead reveal">Tap each card to reveal what I adore about you.</p><div class="reasons" id="reasonGrid"></div>
+</section>
+<section id="hero">
+ <div class="plane">✈</div><div class="ocean"></div><div class="ship"></div><div class="hero-message card reveal"><div class="section-no">05 · For my hero</div><h2 class="title">To the man who dreams <span class="script">beyond horizons...</span></h2><blockquote>“I admire the uniform you wear, but I love the person behind it even more. I see your dedication, your ambition, your hard work and the dreams you are chasing. I hope you never stop believing in yourself. Wherever your journey takes you, remember that you have someone who will always cheer for you.”</blockquote><div class="gold">— Always on your side</div></div>
+</section>
+<section id="notes">
+ <div class="section-no reveal">06 · Whenever you need one</div><h2 class="title reveal">Open your little <span class="script">love notes</span></h2><p class="lead reveal">Seven folded notes. Seven pieces of my heart.</p><div class="jar-wrap reveal"><div class="lid"></div><div class="jar"></div><div id="noteChips"></div></div>
+</section>
+<section id="chapter">
+ <div class="section-no reveal">07 · Our next chapter</div><h2 class="title reveal">More birthdays, more adventures, <span class="script">more us!</span></h2><p class="lead reveal">A little list for the beautiful life waiting ahead. Tap a dream to promise it.</p><div class="bucket-list" id="bucketList"></div>
+</section>
+<section id="letter">
+ <div class="section-no reveal">08 · The final surprise</div><h2 class="title reveal">A letter from <span class="script">your wife</span></h2><p class="lead reveal">Some words deserve to be kept forever.</p><div class="letter-envelope reveal" id="letterEnvelope" role="button" tabindex="0" aria-label="Open my letter"><div class="seal">S & J</div></div><button class="btn" id="openLetter">Open My Letter</button>
+</section>
+<section id="finale">
+ <div class="firework" style="left:18%;top:28%"></div><div class="firework" style="right:18%;top:20%;animation-delay:.6s"></div><div class="firework" style="left:52%;top:14%;animation-delay:1.2s"></div><div class="section-no reveal">09 · Forever begins again</div><div class="initials reveal">S & J</div><div class="final-copy reveal"><p>One lifetime. A million memories. Endless reasons to choose you.</p><h2 class="script gold" style="font-size:1.8em;margin:.4em">Happy Birthday, My Love!</h2><p>I loved you yesterday, I love you today, and I'll keep falling for you in all the tomorrows we haven't lived yet.</p><p class="script" style="font-size:1.5em">— Yours, Samhitha ❤️</p></div><button class="btn reveal" id="celebrateAgain">Celebrate us ✨</button>
+</section>
+</main>
+<dialog class="lightbox" id="photoLightbox" aria-labelledby="lightboxCaption">
+ <button class="lightbox-close" id="closeLightbox" type="button" aria-label="Close full-screen photo">×</button>
+ <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous full-screen memory">←</button>
+ <figure>
+  <img id="lightboxImg" src="images/01-best-hug.jpg" alt="" />
+  <figcaption><span id="lightboxIndex">Memory 01 of 05</span><p id="lightboxCaption">Best Hug infront of camera 😍</p></figcaption>
+ </figure>
+ <button class="lightbox-arrow lightbox-next" id="lightboxNext" type="button" aria-label="Next full-screen memory">→</button>
+</dialog>
+<div class="note-modal" id="noteModal"><div class="paper"><button class="x" id="closeNote">×</button><div id="noteText"></div></div></div>
+<div class="letter-modal" id="letterModal"><div class="paper letter-paper"><button class="x" id="closeLetter">×</button><h3>My dearest Jagan,</h3><p>Today is all about you, but somehow I feel like I'm the luckiest person because I get to celebrate another year of your life beside you.</p><p>I may not always express everything perfectly, but please never doubt how much you mean to me.</p><p>I know you have big dreams, responsibilities and a thousand things running through your mind. I want you to achieve everything you've ever wished for. On days when you doubt yourself, I'll remind you how capable you are. On days when you feel tired, I'll be your comfort. And on days when you succeed, I'll be the happiest person cheering for you.</p><p>I don't expect our journey to be perfect. I just want us to keep choosing each other, understanding each other and growing together.</p><p>Thank you for being my husband, my favourite person and my partner in this beautiful adventure called life.</p><p><strong>Happy Birthday, Bujji!</strong></p><p>May this year bring you happiness, good health, courage, success and countless reasons to smile.</p><p>Forever your girl,</p><div class="signature">Samhitha ❤️</div></div></div>
+<script src="assets/script.js" defer></script>
+</body></html>
