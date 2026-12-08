@@ -14,6 +14,12 @@ The original birthday experience has been preserved and upgraded with a real fiv
 
 The gallery supports previous/next buttons, thumbnails, keyboard arrow keys, touch swiping, and a full-screen photo viewer.
 
+## Cinematic experience
+
+The site remains plain HTML, CSS, and browser JavaScript—no framework or build step. It includes organic candle flames and smoke, an optional microphone-controlled candle wish, a timed particle-heart/firework finale, replay, reduced-motion alternatives, and the original optional generative instrumental.
+
+Microphone access is requested only after pressing **Use my breath** and requires HTTPS (or localhost). Audio is analysed locally with Web Audio; nothing is recorded or uploaded. The detector is a practical heuristic, not a guarantee, and **Tap to blow** remains available. Microphone tracks and audio contexts are stopped on completion, cancellation, errors, page exit, or when the tab is hidden.
+
 ## Deploy on Vercel
 
 This repository is ready for a zero-configuration static deployment.
@@ -45,7 +51,9 @@ Then open `http://localhost:3000`.
 
 - `index.html` — the complete birthday experience
 - `assets/styles.css` — visual design, responsive layouts, and motion
-- `assets/script.js` — interactions and the five-memory gallery data
+- `assets/script.js` — interactions, cinematic sequencing, and the five-memory gallery data
+- `assets/breath.js` — explicit-permission microphone capture and adaptive breath analysis
+- `assets/celebration.js` — staged Canvas 2D celebration and cleanup
 - `assets/fonts/` — self-hosted Cormorant Garamond, DM Sans, and Great Vibes fonts
 - `images/` — the five original photographs and caption emoji illustrations
 - `favicon.svg` — a small matching wax-seal icon

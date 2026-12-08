@@ -28,9 +28,26 @@
 <main>
 <section id="celebration">
  <div class="section-no reveal">01 · Make a wish</div><h2 class="title reveal">Happy Birthday, <span class="script">My Love! ❤️</span></h2><p class="lead reveal">Close your eyes, make a wish, and blow out the candles.</p>
- <div class="cake reveal" id="cake"><div class="plate"></div><div class="tier"></div><div class="icing"></div><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div></div>
- <div class="btn-row reveal"><button class="btn" id="micBlow">Use my breath ✨</button><button class="btn ghost" id="tapBlow">Tap to blow</button></div><p class="small" id="micStatus">Your microphone is only used to detect a gentle blow.</p>
- <p class="lead wish-message" id="wish">May every dream you carry in your heart find its way into reality. You deserve all the beautiful things life has to offer.</p>
+ <div class="cake reveal" id="cake" aria-label="A birthday cake with three candles">
+  <div class="plate"></div><div class="tier"></div><div class="icing"></div>
+  <div class="candle"><span class="wick"></span><span class="flame"><span class="flame-body"></span><span class="flame-heart"></span></span><span class="smoke"><i></i><i></i><i></i></span></div>
+  <div class="candle"><span class="wick"></span><span class="flame"><span class="flame-body"></span><span class="flame-heart"></span></span><span class="smoke"><i></i><i></i><i></i></span></div>
+  <div class="candle"><span class="wick"></span><span class="flame"><span class="flame-body"></span><span class="flame-heart"></span></span><span class="smoke"><i></i><i></i><i></i></span></div>
+  <span class="breath-wisp" aria-hidden="true"><i></i><i></i><i></i></span>
+ </div>
+ <div class="btn-row reveal"><button class="btn" id="micBlow" aria-describedby="micStatus">Use my breath ✨</button><button class="btn ghost" id="tapBlow">Tap to blow</button></div>
+ <p class="small" id="micStatus" role="status" aria-live="polite">Your microphone is only used to detect a gentle blow.</p>
+ <div class="breath-panel" id="breathPanel" hidden>
+  <div class="breath-panel-copy">
+   <svg class="breath-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"></path></svg>
+   <div><strong id="breathTitle">A little breath, a little magic</strong><p id="breathHelp">Allow microphone access, then blow a gentle “Uff” toward your phone.</p></div>
+  </div>
+  <div class="breath-meter" aria-hidden="true"><span id="breathMeterFill"></span></div>
+  <div class="breath-actions"><button class="text-btn" id="cancelBreath" type="button">Cancel</button><button class="text-btn" id="retryBreath" type="button" hidden>Try microphone again</button></div>
+  <p class="breath-note">Nothing is recorded or uploaded. The microphone stops as soon as the candles are out.</p>
+ </div>
+ <div class="wish-sparkles" id="wishSparkles" aria-hidden="true"></div>
+ <p class="lead wish-message" id="wish" aria-hidden="true">May every dream you carry in your heart find its way into reality. You deserve all the beautiful things life has to offer.</p>
 </section>
 <section id="balloons">
  <div class="section-no reveal">02 · Tiny truths</div><h2 class="title reveal">Pop the <span class="script">balloons</span></h2><p class="lead reveal">Five little reminders, waiting for your touch.</p>
@@ -68,7 +85,7 @@
  <div class="section-no reveal">04 · Ten little reasons</div><h2 class="title reveal">Why you are my <span class="script">favourite human</span></h2><p class="lead reveal">Tap each card to reveal what I adore about you.</p><div class="reasons" id="reasonGrid"></div>
 </section>
 <section id="hero">
- <div class="plane">✈</div><div class="ocean"></div><div class="ship"></div><div class="hero-message card reveal"><div class="section-no">05 · For my hero</div><h2 class="title">To the man who dreams <span class="script">beyond horizons...</span></h2><blockquote>“I admire the uniform you wear, but I love the person behind it even more. I see your dedication, your ambition, your hard work and the dreams you are chasing. I hope you never stop believing in yourself. Wherever your journey takes you, remember that you have someone who will always cheer for you.”</blockquote><div class="gold">— Always on your side</div></div>
+ <div class="plane" aria-hidden="true">✈</div><div class="ocean" aria-hidden="true"></div><div class="ship" aria-hidden="true"></div><div class="hero-particles" id="heroParticles" aria-hidden="true"></div><div class="hero-spotlight" aria-hidden="true"></div><div class="hero-message card reveal"><div class="section-no">05 · For my hero</div><h2 class="title">To the man who dreams <span class="script">beyond horizons...</span></h2><blockquote>“I admire the uniform you wear, but I love the person behind it even more. I see your dedication, your ambition, your hard work and the dreams you are chasing. I hope you never stop believing in yourself. Wherever your journey takes you, remember that you have someone who will always cheer for you.”</blockquote><div class="gold">— Always on your side</div></div>
 </section>
 <section id="notes">
  <div class="section-no reveal">06 · Whenever you need one</div><h2 class="title reveal">Open your little <span class="script">love notes</span></h2><p class="lead reveal">Seven folded notes. Seven pieces of my heart.</p><div class="jar-wrap reveal"><div class="lid"></div><div class="jar"></div><div id="noteChips"></div></div>
@@ -77,12 +94,15 @@
  <div class="section-no reveal">07 · Our next chapter</div><h2 class="title reveal">More birthdays, more adventures, <span class="script">more us!</span></h2><p class="lead reveal">A little list for the beautiful life waiting ahead. Tap a dream to promise it.</p><div class="bucket-list" id="bucketList"></div>
 </section>
 <section id="letter">
- <div class="section-no reveal">08 · The final surprise</div><h2 class="title reveal">A letter from <span class="script">your wife</span></h2><p class="lead reveal">Some words deserve to be kept forever.</p><div class="letter-envelope reveal" id="letterEnvelope" role="button" tabindex="0" aria-label="Open my letter"><div class="seal">S & J</div></div><button class="btn" id="openLetter">Open My Letter</button>
+ <div class="section-no reveal">08 · The final surprise</div><h2 class="title reveal">A letter from <span class="script">your wife</span></h2><p class="lead reveal">Some words deserve to be kept forever.</p><div class="letter-envelope reveal" id="letterEnvelope" role="button" tabindex="0" aria-label="Open my letter"><span class="envelope-flap" aria-hidden="true"></span><div class="seal">S & J</div></div><button class="btn" id="openLetter">Open My Letter</button>
 </section>
 <section id="finale">
+ <div class="finale-night" aria-hidden="true"></div><div class="finale-petals" id="finalePetals" aria-hidden="true"></div>
  <div class="firework" style="left:18%;top:28%"></div><div class="firework" style="right:18%;top:20%;animation-delay:.6s"></div><div class="firework" style="left:52%;top:14%;animation-delay:1.2s"></div><div class="section-no reveal">09 · Forever begins again</div><div class="initials reveal">S & J</div><div class="final-copy reveal"><p>One lifetime. A million memories. Endless reasons to choose you.</p><h2 class="script gold" style="font-size:1.8em;margin:.4em">Happy Birthday, My Love!</h2><p>I loved you yesterday, I love you today, and I'll keep falling for you in all the tomorrows we haven't lived yet.</p><p class="script" style="font-size:1.5em">— Yours, Samhitha ❤️</p></div><button class="btn reveal" id="celebrateAgain">Celebrate us ✨</button>
+ <p class="sr-only" id="celebrationStatus" role="status" aria-live="polite"></p>
 </section>
 </main>
+<canvas class="celebration-canvas" id="celebrationCanvas" aria-hidden="true"></canvas>
 <dialog class="lightbox" id="photoLightbox" aria-labelledby="lightboxCaption">
  <button class="lightbox-close" id="closeLightbox" type="button" aria-label="Close full-screen photo">×</button>
  <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous full-screen memory">←</button>
@@ -94,5 +114,7 @@
 </dialog>
 <div class="note-modal" id="noteModal"><div class="paper"><button class="x" id="closeNote">×</button><div id="noteText"></div></div></div>
 <div class="letter-modal" id="letterModal"><div class="paper letter-paper"><button class="x" id="closeLetter">×</button><h3>My dearest Jagan,</h3><p>Today is all about you, but somehow I feel like I'm the luckiest person because I get to celebrate another year of your life beside you.</p><p>I may not always express everything perfectly, but please never doubt how much you mean to me.</p><p>I know you have big dreams, responsibilities and a thousand things running through your mind. I want you to achieve everything you've ever wished for. On days when you doubt yourself, I'll remind you how capable you are. On days when you feel tired, I'll be your comfort. And on days when you succeed, I'll be the happiest person cheering for you.</p><p>I don't expect our journey to be perfect. I just want us to keep choosing each other, understanding each other and growing together.</p><p>Thank you for being my husband, my favourite person and my partner in this beautiful adventure called life.</p><p><strong>Happy Birthday, Bujji!</strong></p><p>May this year bring you happiness, good health, courage, success and countless reasons to smile.</p><p>Forever your girl,</p><div class="signature">Samhitha ❤️</div></div></div>
+<script src="assets/breath.js" defer></script>
+<script src="assets/celebration.js" defer></script>
 <script src="assets/script.js" defer></script>
 </body></html>
