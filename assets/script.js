@@ -2,7 +2,7 @@ const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelect
 const random=(min,max)=>min+Math.random()*(max-min);
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 // Opening
-$('#openSurprise').onclick=()=>{if($('#opening').classList.contains('gone'))return;const opening=$('#opening');opening.classList.add('gone');opening.setAttribute('aria-hidden','true');opening.inert=true;document.body.classList.remove('locked');$('#openSurprise').blur();burst(90);setTimeout(()=>$('#celebration').scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth'}),350)};
+$('#openSurprise').onclick=()=>{if($('#opening').classList.contains('gone'))return;const opening=$('#opening');opening.classList.add('gone');opening.setAttribute('aria-hidden','true');opening.inert=true;document.body.classList.remove('locked');$('#openSurprise').blur();burst(90);setTimeout(()=>window.Playhead?window.Playhead.scrollTo('#celebration'):$('#celebration').scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth'}),350)};
 // Scroll reveal + progress
 const obs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});$$('.reveal').forEach(x=>obs.observe(x));
 // Optional generative soft instrumental: user-initiated only, never autoplayed.
@@ -96,6 +96,9 @@ function updateLightbox(){
 function showMemory(index,animate=true){
  currentMemory=(index+memories.length)%memories.length;
  const memory=memories[currentMemory];
+ const prev=$('#galleryPreviewPrev'),next=$('#galleryPreviewNext');
+ if(prev)prev.src=memories[(currentMemory-1+memories.length)%memories.length].src;
+ if(next)next.src=memories[(currentMemory+1)%memories.length].src;
  img.src=memory.src;img.alt=memory.alt;img.width=memory.width;img.height=memory.height;
  polaroid.classList.toggle('is-landscape',memory.orientation==='landscape');
  renderCaption(caption,memory);photoNumber.textContent=`${pad(currentMemory+1)} / ${pad(memories.length)}`;galleryHint.textContent=`Memory ${currentMemory+1} of ${memories.length}`;
@@ -146,14 +149,14 @@ document.addEventListener('keydown',event=>{
 });
 // Ten little reasons — original copy, richer stagger and accessible flip state.
 const reasons=["Your intelligence and the way your mind works.","Your determination to achieve your dreams.","Your dedication towards your responsibilities.","Your ability to make ordinary conversations interesting.","Your caring heart, even when you don't express everything.","Your courage to keep moving forward.","The way you make me feel included in your world.","Your ambition inspires me.","Your little silly moments that make me smile.","Simply because you are YOU, and I wouldn't trade you for anyone."];
-$('#reasonGrid').innerHTML=reasons.map((r,i)=>`<div class="flip reveal" style="--i:${i}" tabindex="0" role="button" aria-pressed="false" aria-label="Reveal reason ${i+1}"><div class="flip-inner"><div class="flip-face"><div class="num">${String(i+1).padStart(2,'0')}</div><div class="tap">Tap to reveal</div></div><div class="flip-face flip-back">${r}</div></div></div>`).join('');
+$('#reasonGrid').innerHTML=reasons.map((r,i)=>`<div class="flip reveal tilt" style="--i:${i}" tabindex="0" role="button" aria-pressed="false" aria-label="Reveal reason ${i+1}"><div class="flip-inner"><div class="flip-face"><div class="num">${String(i+1).padStart(2,'0')}</div><div class="tap">Tap to reveal</div></div><div class="flip-face flip-back">${r}</div></div></div>`).join('');
 $$('.flip').forEach(x=>{obs.observe(x);x.addEventListener('click',()=>{const open=x.classList.toggle('open');x.setAttribute('aria-pressed',String(open))});x.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();x.click()}})});
 
 // Seven folded love notes — original copy, unfolding paper and individual reveals.
 const notes=["If life gives you a thousand reasons to give up, I'll remind you of the one reason to keep going.","You don't have to be strong every single day. You can always be yourself with me.","I don't just want to celebrate your birthdays. I want to celebrate all your ordinary days too.","Your happiness will always be one of my favourite priorities.","Even on the busiest days, I hope you remember that someone is waiting to hear about your day.","Let's keep growing, laughing, travelling and making memories together.","My favourite place isn't a location. It's wherever I get to be with you."];
 const positions=[[62,225,-10],[145,235,8],[98,175,4],[45,145,-6],[150,135,12],[85,95,-12],[135,75,5]];
 const noteModal=$('#noteModal');noteModal.setAttribute('role','dialog');noteModal.setAttribute('aria-modal','true');noteModal.setAttribute('aria-label','A little love note');
-$('#noteChips').innerHTML=notes.map((_,i)=>`<button class="note-chip" type="button" aria-label="Open love note ${i+1}" style="left:${positions[i][0]}px;top:${positions[i][1]}px;transform:rotate(${positions[i][2]}deg)">Note ${i+1}</button>`).join('');
+$('#noteChips').innerHTML=notes.map((_,i)=>`<button class="note-chip tilt" type="button" aria-label="Open love note ${i+1}" style="left:${positions[i][0]}px;top:${positions[i][1]}px;--rest-rotate:${positions[i][2]}deg"><span>Note ${i+1}</span></button>`).join('');
 function openNote(index){const chip=$$('.note-chip')[index];chip.classList.add('opened');$('#noteText').textContent=notes[index];noteModal.classList.add('show');syncModalLock();if(!reducedMotion.matches&&noteModal.querySelector('.paper').animate)noteModal.querySelector('.paper').animate([{opacity:0,transform:'perspective(900px) rotateX(-18deg) scaleY(.82)'},{opacity:1,transform:'perspective(900px) rotateX(0) scaleY(1)'}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)'})}
 function closeNote(){noteModal.classList.remove('show');syncModalLock()}
 $$('.note-chip').forEach((note,index)=>note.addEventListener('click',()=>openNote(index)));
@@ -161,8 +164,23 @@ $('#closeNote').addEventListener('click',closeNote);noteModal.addEventListener('
 
 // Our next chapter — every original dream remains, with glowing promise feedback.
 const dreams=[['✈️','More beautiful trips together.'],['🗺️','Exploring new places.'],['🌅','Watching sunsets by the sea.'],['🏆',"Celebrating each other's achievements."],['🏡','Building our little world.'],['♡','Growing old together, still teasing each other.']];
-$('#bucketList').innerHTML=dreams.map((d,i)=>`<div class="dream card reveal" style="--i:${i}" role="button" tabindex="0" aria-pressed="false"><div class="dream-icon">${d[0]}</div><p>${d[1]}</p><div class="check">✓</div></div>`).join('');
-$$('.dream').forEach(dream=>{obs.observe(dream);dream.addEventListener('click',()=>{const done=dream.classList.toggle('done');dream.setAttribute('aria-pressed',String(done));if(done){dream.classList.add('just-promised');setTimeout(()=>dream.classList.remove('just-promised'),900)}});dream.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();dream.click()}})});
+$('#bucketList').innerHTML=dreams.map((d,i)=>`<div class="dream card reveal tilt" style="--i:${i}" role="button" tabindex="0" aria-pressed="false"><div class="dream-icon">${d[0]}</div><p>${d[1]}</p><div class="check">✓</div></div>`).join('');
+$$('.dream').forEach(dream=>{obs.observe(dream);dream.addEventListener('click',()=>{const done=dream.classList.toggle('done');dream.setAttribute('aria-pressed',String(done));if(done){dream.classList.add('just-promised');promiseBurst(dream);setTimeout(()=>dream.classList.remove('just-promised'),900)}});dream.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();dream.click()}})});
+
+function promiseBurst(card){
+ if(reducedMotion.matches)return;
+ for(let i=0;i<14;i+=1){const particle=document.createElement('i');particle.className='promise-particle';particle.style.setProperty('--dx',`${random(-70,70)}px`);particle.style.setProperty('--dy',`${random(-80,-18)}px`);particle.style.setProperty('--delay',`${random(0,.1)}s`);particle.style.setProperty('--size',`${random(2,5)}px`);card.append(particle);setTimeout(()=>particle.remove(),1100)}
+}
+function bindTilt(element){
+ element.addEventListener('pointermove',event=>{
+  if(reducedMotion.matches||event.pointerType==='touch')return;
+  const rect=element.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;
+  element.style.setProperty('--mx',`${x*100}%`);element.style.setProperty('--my',`${y*100}%`);
+  element.style.setProperty('--tilt-x',`${(0.5-y)*6}deg`);element.style.setProperty('--tilt-y',`${(x-0.5)*8}deg`);element.classList.add('is-hovered');
+ },{passive:true});
+ element.addEventListener('pointerleave',()=>{element.classList.remove('is-hovered');element.style.setProperty('--tilt-x','0deg');element.style.setProperty('--tilt-y','0deg')},{passive:true});
+}
+$$('.tilt').forEach(bindTilt);
 
 // The letter — original words untouched; the envelope and paper now unfold cinematically.
 const letterModal=$('#letterModal'),letterEnvelope=$('#letterEnvelope');letterModal.setAttribute('role','dialog');letterModal.setAttribute('aria-modal','true');letterModal.setAttribute('aria-label','A letter from Samhitha');
@@ -179,11 +197,8 @@ document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;if(no
 const heroParticles=$('#heroParticles');
 for(let i=0;i<(featuredNarrow()?12:18);i+=1){const mote=document.createElement('i');mote.style.setProperty('--x',`${random(2,98)}%`);mote.style.setProperty('--y',`${random(8,92)}%`);mote.style.setProperty('--size',`${random(1,3)}px`);mote.style.setProperty('--duration',`${random(7,14)}s`);mote.style.setProperty('--delay',`${random(-12,0)}s`);mote.style.setProperty('--drift',`${random(-35,35)}px`);heroParticles.append(mote)}
 new IntersectionObserver(entries=>{heroParticles.classList.toggle('in-view',entries[0].isIntersecting)},{threshold:.2}).observe($('#hero'));
-let pointerFrame=0,scrollFrame=0;
-document.addEventListener('pointermove',event=>{if(reducedMotion.matches||event.pointerType==='touch'||pointerFrame)return;pointerFrame=requestAnimationFrame(()=>{pointerFrame=0;const x=(event.clientX/innerWidth-.5)*10,y=(event.clientY/innerHeight-.5)*8;document.body.style.setProperty('--parallax-x',`${x}px`);document.body.style.setProperty('--parallax-y',`${y}px`);$('#hero').style.setProperty('--pointer-x',`${event.clientX/innerWidth*100}%`);$('#hero').style.setProperty('--pointer-y',`${event.clientY/innerHeight*100}%`)})},{passive:true});
-function updateScrollUi(){const max=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=`${max>0?clamp(scrollY/max,0,1)*100:0}%`;if(!reducedMotion.matches)document.body.style.setProperty('--scroll-shift',`${Math.min(scrollY*.025,28)}px`);else document.body.style.removeProperty('--scroll-shift');scrollFrame=0}
-function clamp(value,min,max){return Math.max(min,Math.min(max,value))}
-addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScrollUi)},{passive:true});updateScrollUi();
+// Lenis + the central Playhead own scrolling, progress, pointer parallax and chapter state.
+// This block intentionally avoids a second animation loop.
 
 // Finale ambience only runs while the section is visible.
 const finale=$('#finale'),finalePetals=$('#finalePetals');
@@ -205,7 +220,7 @@ window.addEventListener('birthday:celebration-stage',event=>{
  else if(stage==='complete'){finale.classList.add('celebration-complete');$('#celebrationStatus').textContent='Happy Birthday, My Love! Forever yours, Samhitha.'}
 });
 $('#celebrateAgain').addEventListener('click',()=>{
- const second=document.body.classList.contains('celebrating');document.body.classList.add('celebrating');resetCelebrationStages();finale.scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'start'});$('#celebrationStatus').textContent=second?'Again and again, always you.':'A little universe of us…';
+ const second=document.body.classList.contains('celebrating');document.body.classList.add('celebrating');resetCelebrationStages();if(window.Playhead)window.Playhead.scrollTo('#finale');else finale.scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'start'});$('#celebrationStatus').textContent=second?'Again and again, always you.':'A little universe of us…';
  if(window.BirthdayCelebration)window.BirthdayCelebration.start(second?'finale':'grand');else{finale.classList.add('stage-message','stage-final');if(!reducedMotion.matches){burst(180);tinyHearts(28)}}
 });
 window.addEventListener('pagehide',()=>{clearInterval(finaleHeartTimer);window.BirthdayCelebration?.stop()});
