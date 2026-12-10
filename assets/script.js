@@ -27,21 +27,59 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){m
 window.addEventListener('pagehide',()=>{pauseMusic();if(audioCtx&&audioCtx.state!=='closed')audioCtx.close().catch(()=>{});audioCtx=null;master=null});
 
 // Candles: the microphone module emits a real birthday:blow event; tap remains a graceful fallback.
-let blown=false,blowTimeout=0,wishSparkleTimers=[];
+let blown=false,blowTimeout=0,wishSparkleTimers=[],candleOutTimers=[],smokeFrame=0;
+const smokeEmitters=new Set();
 function sparkleWish(){
  const host=$('#wishSparkles');if(!host||reducedMotion.matches)return;
  for(let i=0;i<30;i+=1){const mote=document.createElement('i');mote.style.setProperty('--x',`${random(-150,150)}px`);mote.style.setProperty('--delay',`${random(0,.7)}s`);mote.style.setProperty('--duration',`${random(2.1,3.4)}s`);mote.style.setProperty('--size',`${random(2,5)}px`);host.append(mote);wishSparkleTimers.push(setTimeout(()=>mote.remove(),4300))}
 }
+function smokeParticle(emitter,born){
+ emitter.particles.push({born,x:emitter.width/2+random(-2.5,2.5),y:emitter.height-8,life:random(3500,4000),radius:random(3.2,5.8),growth:random(15,25),drift:random(-13,15),phase:random(0,Math.PI*2),curl:random(5,10),rise:random(25,39)});
+}
+function spawnSmoke(candle){
+ if(!candle||candle.querySelector('.smoke-canvas'))return;
+ const canvas=document.createElement('canvas');canvas.className='smoke-canvas';canvas.setAttribute('aria-hidden','true');
+ const width=160,height=225,dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+ const ctx=canvas.getContext('2d');if(!ctx)return;ctx.scale(dpr,dpr);candle.append(canvas);
+ const emitter={canvas,ctx,width,height,particles:[],start:performance.now(),lastEmit:0,emitUntil:reducedMotion.matches?420:820};
+ const now=emitter.start;for(let i=0;i<9;i+=1)smokeParticle(emitter,now-i*38);
+ smokeEmitters.add(emitter);ensureSmokeLoop();
+ setTimeout(()=>{smokeEmitters.delete(emitter);canvas.remove()},4300);
+}
+function ensureSmokeLoop(){if(!smokeFrame)smokeFrame=requestAnimationFrame(updateSmoke)}
+function updateSmoke(now){
+ smokeFrame=0;let keepRunning=false;
+ smokeEmitters.forEach(emitter=>{
+  const elapsed=now-emitter.start;
+  if(elapsed<emitter.emitUntil&&now-emitter.lastEmit>32){smokeParticle(emitter,now);smokeParticle(emitter,now-12);emitter.lastEmit=now}
+  const ctx=emitter.ctx;ctx.clearRect(0,0,emitter.width,emitter.height);ctx.save();ctx.globalCompositeOperation='screen';
+  emitter.particles=emitter.particles.filter(particle=>{
+   const age=now-particle.born;if(age<0)return true;const progress=age/particle.life;if(progress>=1)return false;
+   const fade=Math.min(1,age/110)*Math.pow(1-progress,1.25),alpha=.65*fade;
+   const x=particle.x+Math.sin(age*.0042+particle.phase)*particle.curl+particle.drift*progress;
+   const y=particle.y-particle.rise*(age/1000)-progress*18,radius=particle.radius+particle.growth*progress;
+   const glow=ctx.createRadialGradient(x,y,0,x,y,radius);glow.addColorStop(0,`rgba(255,252,240,${alpha})`);glow.addColorStop(.28,`rgba(246,243,229,${alpha*.78})`);glow.addColorStop(.68,`rgba(221,229,238,${alpha*.32})`);glow.addColorStop(1,'rgba(221,229,238,0)');
+   ctx.fillStyle=glow;ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle=`rgba(255,252,241,${alpha*.72})`;ctx.lineWidth=1.15;ctx.beginPath();ctx.moveTo(x,y+4);ctx.bezierCurveTo(x-particle.curl*.7,y-7,x+particle.curl*.8,y-15,x+Math.sin(age*.003+particle.phase)*particle.curl,y-27);ctx.stroke();
+   return true;
+  });
+  ctx.restore();if(elapsed<emitter.emitUntil||emitter.particles.length)keepRunning=true;
+ });
+ if(keepRunning)ensureSmokeLoop();
+}
+function extinguishCandle(candle){if(!candle||candle.classList.contains('is-out'))return;candle.classList.add('is-out');spawnSmoke(candle)}
 function completeBlow(){
  $('#cake').classList.add('out');$('#wish').classList.add('show');$('#wish').setAttribute('aria-hidden','false');$('#micStatus').textContent='Your wish is on its way ✨';sparkleWish();
 }
 function blow(source='tap'){
  if(blown)return;blown=true;pauseMusic();$('#cake').classList.add('breathing');document.body.classList.add('wish-made');$('#micStatus').textContent='Your wish is on its way ✨';$('#micBlow').disabled=true;$('#tapBlow').disabled=true;
- if(reducedMotion.matches){completeBlow();return}clearTimeout(blowTimeout);blowTimeout=setTimeout(completeBlow,1450);
+ const candles=$$('#cake .candle');
+ if(reducedMotion.matches){candles.forEach((candle,index)=>candleOutTimers.push(setTimeout(()=>extinguishCandle(candle),index*90)));completeBlow();return}
+ clearTimeout(blowTimeout);candles.forEach((candle,index)=>candleOutTimers.push(setTimeout(()=>extinguishCandle(candle),1060+index*110)));blowTimeout=setTimeout(completeBlow,1450);
 }
 $('#tapBlow').onclick=()=>blow('tap');
 window.addEventListener('birthday:blow',event=>blow(event.detail?.source||'microphone'));
-window.addEventListener('pagehide',()=>{clearTimeout(blowTimeout);wishSparkleTimers.forEach(clearTimeout);wishSparkleTimers=[]});
+window.addEventListener('pagehide',()=>{clearTimeout(blowTimeout);candleOutTimers.forEach(clearTimeout);candleOutTimers=[];wishSparkleTimers.forEach(clearTimeout);wishSparkleTimers=[];cancelAnimationFrame(smokeFrame);smokeFrame=0;smokeEmitters.forEach(emitter=>emitter.canvas.remove());smokeEmitters.clear()});
 
 function burst(n=60){if(reducedMotion.matches)return;const colors=['#e8c675','#fff1bf','#efb5b7','#8da3ad'];for(let i=0;i<n;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=colors[i%colors.length];c.style.animationDelay=Math.random()*.8+'s';c.style.animationDuration=2.2+Math.random()*2+'s';document.body.append(c);setTimeout(()=>c.remove(),5000)}}
 // Balloons: organic motion is CSS-driven; each pop releases a tiny local heart burst.
@@ -154,7 +192,7 @@ $$('.flip').forEach(x=>{obs.observe(x);x.addEventListener('click',()=>{const ope
 
 // Seven folded love notes — original copy, unfolding paper and individual reveals.
 const notes=["If life gives you a thousand reasons to give up, I'll remind you of the one reason to keep going.","You don't have to be strong every single day. You can always be yourself with me.","I don't just want to celebrate your birthdays. I want to celebrate all your ordinary days too.","Your happiness will always be one of my favourite priorities.","Even on the busiest days, I hope you remember that someone is waiting to hear about your day.","Let's keep growing, laughing, travelling and making memories together.","My favourite place isn't a location. It's wherever I get to be with you."];
-const positions=[[62,225,-10],[145,235,8],[98,175,4],[45,145,-6],[150,135,12],[85,95,-12],[135,75,5]];
+const positions=[[62,225,-10],[145,235,8],[92,180,4],[45,145,-6],[190,112,12],[85,95,-12],[135,75,5]];
 const noteModal=$('#noteModal');noteModal.setAttribute('role','dialog');noteModal.setAttribute('aria-modal','true');noteModal.setAttribute('aria-label','A little love note');
 $('#noteChips').innerHTML=notes.map((_,i)=>`<button class="note-chip tilt" type="button" aria-label="Open love note ${i+1}" style="left:${positions[i][0]}px;top:${positions[i][1]}px;--rest-rotate:${positions[i][2]}deg"><span>Note ${i+1}</span></button>`).join('');
 function openNote(index){const chip=$$('.note-chip')[index];chip.classList.add('opened');$('#noteText').textContent=notes[index];noteModal.classList.add('show');syncModalLock();if(!reducedMotion.matches&&noteModal.querySelector('.paper').animate)noteModal.querySelector('.paper').animate([{opacity:0,transform:'perspective(900px) rotateX(-18deg) scaleY(.82)'},{opacity:1,transform:'perspective(900px) rotateX(0) scaleY(1)'}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)'})}
