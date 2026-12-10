@@ -18,6 +18,8 @@ The gallery supports previous/next buttons, thumbnails, keyboard arrow keys, tou
 
 The site remains plain HTML, CSS, and browser JavaScript—no framework or build step. It includes organic candle flames and smoke, an optional microphone-controlled candle wish, a timed particle-heart/firework finale, replay, reduced-motion alternatives, and the original optional generative instrumental.
 
+The cinematic presentation layer loads Lenis 1.1.18 and Three.js 0.170.0 as ES modules from `esm.sh` through an import map. `assets/playhead.js` owns the single smooth-scroll/playhead loop, chapter state, pointer parallax, progress spine, and Lenis navigation. `assets/scene3d.js` renders the custom GLSL nebula, bokeh particles, orbital rings, constellations, ribbons, spline camera, and finale heart. If WebGL or the CDN is unavailable, the static gradient design and every interaction remain usable.
+
 Microphone access is requested only after pressing **Use my breath** and requires HTTPS (or localhost). Audio is analysed locally with Web Audio; nothing is recorded or uploaded. The detector is a practical heuristic, not a guarantee, and **Tap to blow** remains available. Microphone tracks and audio contexts are stopped on completion, cancellation, errors, page exit, or when the tab is hidden.
 
 ## Deploy on Vercel
@@ -54,6 +56,8 @@ Then open `http://localhost:3000`.
 - `assets/script.js` — interactions, cinematic sequencing, and the five-memory gallery data
 - `assets/breath.js` — explicit-permission microphone capture and adaptive breath analysis
 - `assets/celebration.js` — staged Canvas 2D celebration and cleanup
+- `assets/playhead.js` — Lenis smooth scroll and central reactive playhead
+- `assets/scene3d.js` — Three.js/WebGL cinematic background with GLSL shaders
 - `assets/fonts/` — self-hosted Cormorant Garamond, DM Sans, and Great Vibes fonts
 - `images/` — the five original photographs and caption emoji illustrations
 - `favicon.svg` — a small matching wax-seal icon
