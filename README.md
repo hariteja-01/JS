@@ -1,12 +1,16 @@
-# Our Little World
+# In Every Lifetime — A Birthday Love Letter to Jagan
 
-A romantic, static birthday keepsake for **Jagan**, made with love by **Samhitha**.
+A mobile-first romantic keepsake for **Jagan**, made by **Samhitha**. The site remains a static HTML/CSS/JavaScript experience, preserving all five original photographs and the spirit of their captions while refining one awkward caption and the chapter pacing. It also retains the birthday interactions and adds a Telugu wedding-memory chapter, a longer letter, seven promises, a locally saved everyday-dream list, and printable/generatable husband-ship certificate keepsakes.
 
-The original birthday experience has been preserved and upgraded with a real five-photo memory gallery. Every photograph is included in the repository and appears in the requested order with its exact caption.
+## Personalize
+
+See [`PERSONALIZE.md`](PERSONALIZE.md) for the field-by-field editing guide. `assets/content.js` is the single content configuration: names, Telugu opening/signature, wish copy, wedding moments, admiration, notes, promises, ordinary-life dreams, optional media paths, wallpaper crop, and simple/together/long-distance finale mode. Wedding and birthday dates remain blank because none were supplied. Optional media paths remain empty unless you add genuine, permission-cleared local files. Only the five original couple photographs are present; no wedding-specific or uniform photo was supplied. The wallpaper and certificate are generated locally in the browser.
+
+The 1200 × 630 social preview is `images/social-preview.png`. Before sharing, update the Open Graph/Twitter production origin in `index.html` to the actual deployed domain; the documented example hostname has not been deployed or verified.
 
 ## Memories
 
-1. **Best Hug infront of camera 😍**
+1. **My favourite hug, caught on camera. 😍**
 2. **You and me at our World ❣️**
 3. **Take a Sip or slip 😁**
 4. **Finally we've reached 😌**
@@ -31,7 +35,7 @@ This repository is ready for a zero-configuration static deployment.
 3. Use **Other** as the framework preset, leave the build command empty, and keep the root directory as the repository root.
 4. Select **Deploy**.
 
-No environment variables, API keys, database, or backend are required. The included `vercel.json` adds safe browser headers and long-lived caching for the photographs.
+No environment variables, API keys, database, or backend are required. The included `vercel.json` adds safe browser headers and long-lived caching for the photographs. The page now sends `noindex,nofollow,noarchive`, but this is not access control: anyone with the URL can still open the static content. Use Vercel deployment protection or another real access-control layer if the photos and messages should be restricted. No analytics or third-party trackers were added.
 
 To deploy with the Vercel CLI instead:
 
