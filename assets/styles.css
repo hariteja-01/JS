@@ -554,3 +554,6 @@ section>.initials{padding:0;border:0;border-radius:0;background:transparent;back
  #letterModal .letter-paper .letter-ps{font-family:'Noto Serif Telugu',serif!important}
 }
 @media(prefers-reduced-motion:reduce){.opening-greeting span{opacity:1;animation:none}}
+
+/* Preserve an independent scroll surface while the page behind the letter is locked. */
+.letter-modal .letter-paper{min-height:0;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
