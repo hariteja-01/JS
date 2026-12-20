@@ -3,18 +3,28 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#071225" />
-<meta name="description" content="A little universe of love, laughter and favourite memories — made by Samhitha for Jagan." />
-<meta property="og:title" content="Our Little World — For Jagan, With Love" />
-<meta property="og:description" content="Five photographs. A thousand feelings. One beautiful us." />
+<meta name="theme-color" content="#351522" />
+<meta name="robots" content="noindex,nofollow,noarchive" />
+<meta property="og:title" content="A Little Something for Jagan — In Every Lifetime" />
+<meta property="og:description" content="One lifetime, a million memories, endless reasons. A birthday story made with love by Samhitha." />
 <meta property="og:type" content="website" />
-<meta property="og:image" content="images/01-best-hug.jpg" />
+<meta property="og:url" content="https://in-every-lifetime.vercel.app/" />
+<meta property="og:image" content="https://in-every-lifetime.vercel.app/images/social-preview.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Samhitha and Jagan together with a birthday message: In this lifetime, and every lifetime, I would choose you." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="A Little Something for Jagan — In Every Lifetime" />
+<meta name="twitter:image" content="https://in-every-lifetime.vercel.app/images/social-preview.png" />
+<meta name="description" content="One lifetime, a million memories, endless reasons. A birthday story made with love by Samhitha." />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="preload" as="font" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" type="font/woff2" crossorigin />
 <link rel="preload" as="font" href="assets/fonts/dm-sans-latin-400-normal.woff2" type="font/woff2" crossorigin />
 <link rel="preload" as="font" href="assets/fonts/great-vibes-latin-400-normal.woff2" type="font/woff2" crossorigin />
+<link rel="preload" as="font" href="assets/fonts/noto-serif-telugu-telugu-400-normal.woff2" type="font/woff2" crossorigin />
 <link rel="preload" as="image" href="images/01-best-hug.jpg" fetchpriority="high" />
-<title>Our Little World — For Jagan, With Love</title>
+<title>In Every Lifetime — A Birthday Love Letter to Jagan</title>
+<script src="assets/content.js" defer></script>
 
 <link rel="stylesheet" href="assets/styles.css" />
 <script type="importmap">
@@ -25,24 +35,30 @@
 <body class="locked">
 <canvas id="webgl-canvas" aria-hidden="true"></canvas>
 <div class="stars" aria-hidden="true"></div><div class="progress" id="progress"></div>
-<button class="music" id="music" aria-label="Play romantic music" title="Play / pause music">♫</button>
-<nav class="nav-dots" aria-label="Jump to section">
+<button class="music" id="music" aria-label="Play romantic music" title="Play / pause music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14l11-7z"/></svg></button>
+<nav class="nav-dots" aria-label="Jump to chapter">
+ <a href="#introduction" aria-label="Birthday introduction"><span class="nav-number">00</span><span class="nav-label">My husband</span></a>
  <a href="#celebration" aria-label="Chapter 01: Make a wish"><span class="nav-number">01</span><span class="nav-label">Make a wish</span></a>
  <a href="#balloons" aria-label="Chapter 02: Tiny truths"><span class="nav-number">02</span><span class="nav-label">Tiny truths</span></a>
- <a href="#memories" aria-label="Chapter 03: Our little world"><span class="nav-number">03</span><span class="nav-label">Our little world</span></a>
- <a href="#reasons" aria-label="Chapter 04: Ten little reasons"><span class="nav-number">04</span><span class="nav-label">Ten little reasons</span></a>
- <a href="#hero" aria-label="Chapter 05: For my hero"><span class="nav-number">05</span><span class="nav-label">For my hero</span></a>
- <a href="#notes" aria-label="Chapter 06: Whenever you need one"><span class="nav-number">06</span><span class="nav-label">Love notes</span></a>
- <a href="#chapter" aria-label="Chapter 07: Our next chapter"><span class="nav-number">07</span><span class="nav-label">Our next chapter</span></a>
- <a href="#letter" aria-label="Chapter 08: The final surprise"><span class="nav-number">08</span><span class="nav-label">The letter</span></a>
- <a href="#finale" aria-label="Chapter 09: Forever begins again"><span class="nav-number">09</span><span class="nav-label">Forever begins again</span></a>
+ <a href="#wedding" aria-label="Wedding chapter"><span class="nav-number">03</span><span class="nav-label">The day I became your wife</span></a>
+ <a href="#memories" aria-label="Our little world"><span class="nav-number">04</span><span class="nav-label">Our little world</span></a>
+ <a href="#reasons" aria-label="Chapter 05: Ten little reasons"><span class="nav-number">05</span><span class="nav-label">Ten little reasons</span></a>
+ <a href="#hero" aria-label="Chapter 06: For my hero"><span class="nav-number">06</span><span class="nav-label">For my hero</span></a>
+ <a href="#notes" aria-label="Chapter 07: Whenever you need one"><span class="nav-number">07</span><span class="nav-label">Love notes</span></a>
+ <a href="#chapter" aria-label="Our next chapter"><span class="nav-number">08</span><span class="nav-label">Our next chapter</span></a>
+ <a href="#promises" aria-label="Seven steps, seven promises"><span class="nav-number">09</span><span class="nav-label">Seven promises</span></a>
+ <a href="#voucher" aria-label="Birthday voucher"><span class="nav-number">10</span><span class="nav-label">Birthday privileges</span></a>
+ <a href="#letter" aria-label="Chapter 11: The final surprise"><span class="nav-number">11</span><span class="nav-label">The letter</span></a>
+ <a href="#finale" aria-label="Chapter 12: Forever begins again"><span class="nav-number">12</span><span class="nav-label">Forever begins again</span></a>
 </nav>
 <section id="opening">
- <div class="opening-copy"><div class="envelope"></div><div class="eyebrow">A little universe made just for you</div><h1>Someone very special has a birthday today...</h1><p class="lead">Are you ready to discover what your wife has made for you?</p><button class="btn" id="openSurprise">Open Your Surprise ❤️</button></div>
+ <div class="opening-copy"><div class="opening-greeting" lang="te" aria-label="ఏవండీ… ఒక్క నిమిషం. ఈరోజు మీకు చాలా ప్రత్యేకమైన రోజు కదా… నాక్కూడా."><span data-opening-line="0">ఏవండీ…</span><span data-opening-line="1">ఒక్క నిమిషం.</span><span data-opening-line="2">ఈరోజు మీకు చాలా ప్రత్యేకమైన రోజు కదా…</span><span data-opening-line="3">నాక్కూడా.</span></div><div class="envelope" aria-hidden="true"></div><div class="eyebrow">A special delivery · just for you</div><h1>A little something for my husband.</h1><p class="lead">Made by the woman who is very, very happy you were born.</p><p class="small">For <span data-personal="husband">Jagan</span>, with all my love.</p><button class="btn" id="openSurprise">Open your surprise</button></div>
 </section>
 <main>
+<section id="introduction">
+ <div class="section-no reveal">A birthday, a little differently</div><div class="intro-lines"><p>Some birthdays are special.</p><p>Some become memories.</p><p>But this one…</p><p>Is especially close to my heart.</p><p>Because this time,</p><p>I get to wish you as your wife.</p></div><h2 class="title reveal">Happiest Birthday,<br><span class="script">My Dear Husband.</span></h2><p lang="te" class="telugu reveal">నా ప్రియమైన శ్రీవారికి,<br>పుట్టినరోజు శుభాకాంక్షలు!</p><p class="lead reveal">I still smile a little whenever I say “my husband.” And today, I get to say something even sweeter… Happy Birthday to my husband.</p><p class="script reveal">With love, your <span data-personal="wife">Samhitha</span>.</p><p class="small reveal">Come, I have a little world waiting for you.</p></section>
 <section id="celebration">
- <div class="section-no reveal">01 · Make a wish</div><h2 class="title reveal">Happy Birthday, <span class="script">My Love! ❤️</span></h2><p class="lead reveal">Close your eyes, make a wish, and blow out the candles.</p>
+ <div class="section-no reveal">01 · Make a wish</div><h2 class="title reveal">Close your eyes, <span class="script">Mr. Husband.</span></h2><p class="lead reveal">Make a wish.<br>I'll quietly make one for you too.</p>
  <div class="cake reveal" id="cake" aria-label="A birthday cake with three candles">
   <div class="plate"></div><div class="tier"></div><div class="icing"></div>
   <div class="candle"><span class="wick"></span><span class="flame"><span class="flame-aura"></span><span class="flame-body"></span><span class="flame-heart"></span></span></div>
@@ -50,7 +66,7 @@
   <div class="candle"><span class="wick"></span><span class="flame"><span class="flame-aura"></span><span class="flame-body"></span><span class="flame-heart"></span></span></div>
   <span class="breath-wisp" aria-hidden="true"><i></i><i></i><i></i></span>
  </div>
- <div class="btn-row reveal"><button class="btn" id="micBlow" aria-describedby="micStatus">Use my breath ✨</button><button class="btn ghost" id="tapBlow">Tap to blow</button></div>
+ <div class="btn-row reveal"><button class="btn" id="micBlow" aria-describedby="micStatus">Use my breath</button><button class="btn ghost" id="tapBlow">Tap to blow</button></div>
  <p class="small" id="micStatus" role="status" aria-live="polite">Your microphone is only used to detect a gentle blow.</p>
  <div class="breath-panel" id="breathPanel" hidden>
   <div class="breath-panel-copy">
@@ -62,16 +78,23 @@
   <p class="breath-note">Nothing is recorded or uploaded. The microphone stops as soon as the candles are out.</p>
  </div>
  <div class="wish-sparkles" id="wishSparkles" aria-hidden="true"></div>
- <p class="lead wish-message" id="wish" aria-hidden="true">May every dream you carry in your heart find its way into reality. You deserve all the beautiful things life has to offer.</p>
+ <p class="lead wish-message" id="wish" aria-hidden="true">Want to know what I wished for?</p><button class="text-btn tell-wish" id="tellWish" type="button" hidden>Tell me</button><p class="lead wish-message" id="wishReveal" aria-hidden="true">For you to have a peaceful heart, good health, beautiful days, and the happiness you work so hard to create.</p><p class="script cake-postscript" id="cakePostscript" hidden>Also, a slightly bigger piece of cake for your wife.</p>
 </section>
 <section id="balloons">
  <div class="section-no reveal">02 · Tiny truths</div><h2 class="title reveal">Pop the <span class="script">balloons</span></h2><p class="lead reveal">Five little reminders, waiting for your touch.</p>
- <div class="balloons reveal" id="balloonSet"><button class="balloon" aria-label="Pop balloon 1"></button><button class="balloon" aria-label="Pop balloon 2"></button><button class="balloon" aria-label="Pop balloon 3"></button><button class="balloon" aria-label="Pop balloon 4"></button><button class="balloon" aria-label="Pop balloon 5"></button></div><div class="balloon-note" id="balloonNote">Tap a balloon to begin…</div>
+ <div class="balloons reveal" id="balloonSet"><button class="balloon" aria-label="Pop balloon 1"></button><button class="balloon" aria-label="Pop balloon 2"></button><button class="balloon" aria-label="Pop balloon 3"></button><button class="balloon" aria-label="Pop balloon 4"></button><button class="balloon" aria-label="Pop balloon 5"></button></div><div class="balloon-note" id="balloonNote">Tap a balloon to begin…</div><div class="secret-replay" id="secretReplay" aria-label="Revisit opened secrets"></div>
+</section>
+<section id="wedding" class="wedding-chapter">
+ <div class="section-no reveal">A little beginning, still unfolding</div><h2 class="title reveal">The day I became <span class="script">your wife.</span></h2>
+ <p class="lead reveal">Of all the beautiful things that happened on our wedding day, my favourite was knowing that when the celebrations were over, I would still have you.</p>
+ <div class="wedding-lines reveal"><p>The flowers would fade.<br>The music would stop.<br>The guests would go home.</p><p>But you and I…<br>we were just beginning.</p></div>
+ <p lang="te" class="telugu reveal">మిమ్మల్ని నా భర్త అని చెప్పుకుంటున్న ప్రతిసారీ…<br>నాకు తెలియకుండానే నా ముఖంలో చిరునవ్వు వచ్చేస్తుంది.</p><div class="newlywed-interlude reveal"><h3>Little things I never knew would make me this happy.</h3><ul id="newlywedMoments"></ul></div><p class="wedding-close reveal">Our wedding day wasn't the end of a beautiful story.<br>It was the beginning of our everyday life together.</p><p class="script reveal">I don't think I'll ever get tired of calling you my husband.</p>
+ <p class="section-no">Newly married. Already collecting a lifetime of memories.</p>
 </section>
 <section id="memories" aria-labelledby="memoriesTitle">
- <div class="section-no reveal">03 · Our little world</div>
+ <div class="section-no reveal">04 · Our little world</div>
  <h2 class="title reveal" id="memoriesTitle">Photo <span class="script">memories</span></h2>
- <p class="lead reveal">Some moments become memories. Some people become home. You became both.</p>
+ <p class="lead reveal">We don't need a thousand perfect photographs. Just a few little moments that feel completely ours.</p>
  <div class="gallery reveal" id="memoryGallery" role="region" aria-roledescription="carousel" aria-label="Our five photo memories">
  <div class="gallery-glow" aria-hidden="true"></div>
  <div class="gallery-depth" aria-hidden="true"><img id="galleryPreviewPrev" src="images/05-sreemathi-tho-sreevaaru.jpg" alt="" /><img id="galleryPreviewNext" src="images/02-you-and-me.jpg" alt="" /></div>
@@ -83,7 +106,7 @@
     <span class="expand-hint" aria-hidden="true">View photo <span>↗</span></span>
     <span class="photo-number" id="photoNumber" aria-hidden="true">01 / 05</span>
    </button>
-   <div class="photo-caption" id="photoCaption" aria-live="polite">Best Hug infront of camera 😍</div>
+   <div class="photo-caption" id="photoCaption" aria-live="polite">My favourite hug, caught on camera. 😍</div>
   </div>
   <div class="gallery-controls">
    <button class="btn ghost gallery-arrow" id="prevPhoto" type="button" aria-label="Previous memory"><span aria-hidden="true">←</span><span class="control-text">Previous</span></button>
@@ -93,28 +116,32 @@
    </div>
    <button class="btn ghost gallery-arrow" id="nextPhoto" type="button" aria-label="Next memory"><span class="control-text">Next</span><span aria-hidden="true">→</span></button>
   </div>
-  <div class="filmstrip" id="photoThumbnails" role="group" aria-label="All five memories"></div>
+  <div class="filmstrip" id="photoThumbnails" role="group" aria-label="All five memories"></div><button class="gallery-heart" id="galleryHeart" type="button" aria-label="A little hidden thought">♡</button>
   <p class="gallery-tip">Swipe, use <kbd>←</kbd> <kbd>→</kbd>, or choose a photograph below. Tap a photo to see it larger.</p>
  </div>
 </section>
 <section id="reasons">
- <div class="section-no reveal">04 · Ten little reasons</div><h2 class="title reveal">Why you are my <span class="script">favourite human</span></h2><p class="lead reveal">Tap each card to reveal what I adore about you.</p><div class="reasons" id="reasonGrid"></div>
+ <div class="section-no reveal">05 · Ten little reasons</div><h2 class="title reveal">Why you are my <span class="script">favourite human</span></h2><p class="lead reveal">Tap each card to reveal what I adore about you.</p><div class="reasons" id="reasonGrid"></div>
 </section>
 <section id="hero">
- <div class="plane" aria-hidden="true">✈</div><div class="ocean" aria-hidden="true"></div><div class="ship" aria-hidden="true"></div><div class="hero-particles" id="heroParticles" aria-hidden="true"></div><div class="hero-spotlight" aria-hidden="true"></div><div class="hero-message card reveal tilt"><div class="section-no">05 · For my hero</div><h2 class="title">To the man who dreams <span class="script">beyond horizons...</span></h2><blockquote>“I admire the uniform you wear, but I love the person behind it even more. I see your dedication, your ambition, your hard work and the dreams you are chasing. I hope you never stop believing in yourself. Wherever your journey takes you, remember that you have someone who will always cheer for you.”</blockquote><div class="gold">— Always on your side</div></div>
+ <div class="plane" aria-hidden="true">✈</div><div class="ocean" aria-hidden="true"></div><div class="ship" aria-hidden="true"></div><div class="hero-particles" id="heroParticles" aria-hidden="true"></div><div class="hero-spotlight" aria-hidden="true"></div><div class="hero-message card reveal tilt"><div class="section-no">06 · The man beneath the uniform</div><h2 class="title">To the man who dreams <span class="script">beyond horizons...</span></h2><blockquote class="hero-letter"><p class="hero-thesis">The world may know you for what you do.<br><span>But I get to know who you are.</span></p><div class="hero-qualities"><span>The ambitious you.</span><span>The hardworking you.</span><span>The serious you.</span><span>The silly you.</span><span>The tired you.</span><span>The ordinary, everyday you.</span></div><p class="hero-love">And I love every one of them.</p><p class="hero-essential">You never have to achieve anything<br><strong>to deserve my love.</strong></p><p>Go chase those dreams, my love.<br>And when the day is over,<br>come back and tell me everything.</p></blockquote><div class="gold">Always in your corner,<br>Your wife.</div></div>
 </section>
 <section id="notes">
- <div class="section-no reveal">06 · Whenever you need one</div><h2 class="title reveal">Open your little <span class="script">love notes</span></h2><p class="lead reveal">Seven folded notes. Seven pieces of my heart.</p><div class="jar-wrap reveal"><div class="lid"></div><div class="jar"></div><div id="noteChips"></div></div>
+ <div class="section-no reveal">07 · Whenever you need one</div><h2 class="title reveal">Open your little <span class="script">love notes</span></h2><p class="lead reveal">Seven folded notes. Seven pieces of my heart.</p><div class="jar-wrap reveal"><div class="lid"></div><div class="jar"></div><div id="noteChips"></div></div>
 </section>
 <section id="chapter">
- <div class="section-no reveal">07 · Our next chapter</div><h2 class="title reveal">More birthdays, more adventures, <span class="script">more us!</span></h2><p class="lead reveal">A little list for the beautiful life waiting ahead. Tap a dream to promise it.</p><div class="bucket-list" id="bucketList"></div>
+ <div class="section-no reveal">08 · Our next chapter</div><h2 class="title reveal">Things I can't wait <span class="script">to do with you.</span></h2><p class="lead reveal">Little plans for the life we're making, one ordinary day at a time.</p><div class="bucket-list" id="bucketList"></div><details class="future-secret reveal"><summary>A small, very serious promise</summary><p lang="te" class="telugu">మీకు ఎంత వయసొచ్చినా<br>మిమ్మల్ని ఆటపట్టించడం మాత్రం ఆపను.</p><p>A lifetime commitment. No cancellation policy available.</p></details>
 </section>
+<section id="promises" class="promise-chapter"><div class="section-no reveal">Seven steps · our own promises</div><h2 class="title reveal">Seven steps.<br><span class="script">A lifetime of walking together.</span></h2><p lang="te" class="telugu reveal">ఏడు అడుగులు వేసిన మీతో…<br>జీవితాంతం కలిసి నడవాలని ఉంది.</p><div id="promiseList" class="promise-list"></div><p class="lead reveal">We took seven steps together. But my favourite part is knowing how many more we still have left.</p></section>
+<section id="voiceNote" hidden><div class="section-no">A little something from me</div><h2 class="title">Some things sound better <span class="script">in my voice.</span></h2><audio id="voicePlayer" controls preload="none"></audio><video id="birthdayVideo" controls playsinline preload="none" hidden aria-label="A short birthday video from Samhitha"></video></section>
 <section id="letter">
- <div class="section-no reveal">08 · The final surprise</div><h2 class="title reveal">A letter from <span class="script">your wife</span></h2><p class="lead reveal">Some words deserve to be kept forever.</p><div class="letter-envelope reveal tilt" id="letterEnvelope" role="button" tabindex="0" aria-label="Open my letter"><span class="envelope-flap" aria-hidden="true"></span><div class="seal">S & J</div></div><button class="btn" id="openLetter">Open My Letter</button>
+ <div class="section-no reveal">11 · A letter from your wife</div><h2 class="title reveal">A letter from <span class="script">your wife</span></h2><p class="lead reveal">Some words deserve to be kept forever.</p><div class="letter-envelope reveal tilt" id="letterEnvelope" role="button" tabindex="0" aria-label="Open my letter"><span class="envelope-flap" aria-hidden="true"></span><div class="seal">S & J</div></div><button class="btn" id="openLetter">Open My Letter</button>
 </section>
+<section id="voucher"><div class="section-no reveal">A little piece of us, to keep</div><h2 class="title reveal">Something to keep <span class="script">close.</span></h2><article class="keepsake-sheet" id="keepsakeSheet"><p class="certificate-kicker">Certificate of Exceptional Husbandship</p><h3>Proudly awarded to <span data-personal="husband">Jagan</span></h3><p>For outstanding achievements in:</p><ul class="certificate-honours"><li>Making his wife smile unexpectedly.</li><li>Being ridiculously handsome.</li><li>Making ordinary conversations interesting.</li><li>Occupying an unreasonable amount of his wife's thoughts.</li><li>Being the person she wants to annoy for the rest of her life.</li></ul><p class="certificate-rating">Performance rating: 100000 / 10<br>Contract duration: Forever<br>Automatically renewable in every lifetime.</p><div class="certificate-signature">Signed with lots of love,<br><span data-personal="wife">Samhitha</span><small>Chief Wife &amp; Lifetime Admirer</small></div><details class="privilege-addendum"><summary>And your birthday privileges, of course</summary><ul><li>One extra-long birthday hug</li><li>A date planned by your wife</li><li>Your favourite meal</li><li>Unlimited birthday kisses</li><li>One movie of your choice</li><li>An entire evening of being spoiled</li></ul><p>Until your next birthday. Automatically renewable for life.</p></details></article><div class="keepsake-actions"><button id="saveVoucherImage" class="btn ghost">Save certificate image</button><button id="printVoucher" class="text-btn">Print certificate</button></div><div class="wallpaper-keepsake"><div class="wallpaper-copy"><p class="section-no">A phone wallpaper, made from one of your photos</p><h3>Keep a little <span class="script">us</span> with you.</h3><p>Full size: 1440 × 3200. No photo leaves this device.</p></div><canvas id="wallpaperPreview" width="360" height="800" role="img" aria-label="Preview of the Jagan and Samhitha phone wallpaper"></canvas><p class="wallpaper-instructions">On iPhone: open the full-size image, tap Share, then Save Image. On Android: open the image and choose Download.</p><button id="saveWallpaper" class="text-btn">Open full-size wallpaper</button></div></section>
 <section id="finale">
  <div class="finale-night" aria-hidden="true"></div><div class="finale-petals" id="finalePetals" aria-hidden="true"></div>
- <div class="firework" style="left:18%;top:28%"></div><div class="firework" style="right:18%;top:20%;animation-delay:.6s"></div><div class="firework" style="left:52%;top:14%;animation-delay:1.2s"></div><div class="section-no reveal">09 · Forever begins again</div><div class="initials reveal">S & J</div><div class="final-copy reveal"><p>One lifetime. A million memories. Endless reasons to choose you.</p><h2 class="script gold" style="font-size:1.8em;margin:.4em">Happy Birthday, My Love!</h2><p>I loved you yesterday, I love you today, and I'll keep falling for you in all the tomorrows we haven't lived yet.</p><p class="script" style="font-size:1.5em">— Yours, Samhitha ❤️</p></div><button class="btn reveal" id="celebrateAgain">Celebrate us ✨</button>
+ <div class="firework" style="left:18%;top:28%"></div><div class="firework" style="right:18%;top:20%;animation-delay:.6s"></div><div class="firework" style="left:52%;top:14%;animation-delay:1.2s"></div><div class="section-no reveal">12 · Forever begins again</div><figure class="final-photo reveal"><img src="images/01-best-hug.jpg" alt="Samhitha and Jagan holding each other close" loading="lazy" decoding="async" /></figure><button class="initials reveal" id="monogram" aria-label="S and J monogram. Tap three times for a little surprise">S & J</button><div class="final-copy reveal"><p>Of all the people in this world…<br>I'm so glad it's you.</p><h2 class="script gold" style="font-size:1.8em;margin:.4em">Happy Birthday,<br>My Love.</h2><p class="final-jagan" data-personal="husband" data-case="upper">JAGAN</p><p lang="te" class="telugu">ఈ జన్మకే కాదు…<br>ఎన్నో జన్మలకైనా మీతోనే.</p><p>In this lifetime, and every lifetime I could ever wish for, I would choose you.</p><p>One lifetime. A million memories. Endless reasons to choose you.</p><p class="script" style="font-size:1.5em">Forever your wife,<br><span data-personal="wife">Samhitha</span>.</p></div><button class="btn reveal" id="celebrateAgain">Celebrate us</button><p class="final-hug">Now put your phone down, Mr. Husband.<br>Your wife would like her birthday hug.<br><a href="#opening" id="experienceAgain">Experience our little story again</a></p>
+ <div class="real-surprise" id="realSurprise" hidden><button class="text-btn folded-last-note" id="openFinalNote" type="button">A little note you almost missed</button><div id="finalNoteContent" hidden><p class="script">Oops. Your wife forgot something.</p><p>Before you close this…</p><p>I have one final birthday surprise for you.</p><button class="btn" id="imReady" type="button">I'm ready</button><div class="real-world-reveal" id="realWorldReveal" hidden></div></div></div>
  <p class="sr-only" id="celebrationStatus" role="status" aria-live="polite"></p>
 </section>
 </main>
@@ -129,7 +156,17 @@
  <button class="lightbox-arrow lightbox-next" id="lightboxNext" type="button" aria-label="Next full-screen memory">→</button>
 </dialog>
 <div class="note-modal" id="noteModal"><div class="paper"><button class="x" id="closeNote">×</button><div id="noteText"></div></div></div>
-<div class="letter-modal" id="letterModal"><div class="paper letter-paper"><button class="x" id="closeLetter">×</button><h3>My dearest Jagan,</h3><p>Today is all about you, but somehow I feel like I'm the luckiest person because I get to celebrate another year of your life beside you.</p><p>I may not always express everything perfectly, but please never doubt how much you mean to me.</p><p>I know you have big dreams, responsibilities and a thousand things running through your mind. I want you to achieve everything you've ever wished for. On days when you doubt yourself, I'll remind you how capable you are. On days when you feel tired, I'll be your comfort. And on days when you succeed, I'll be the happiest person cheering for you.</p><p>I don't expect our journey to be perfect. I just want us to keep choosing each other, understanding each other and growing together.</p><p>Thank you for being my husband, my favourite person and my partner in this beautiful adventure called life.</p><p><strong>Happy Birthday, Bujji!</strong></p><p>May this year bring you happiness, good health, courage, success and countless reasons to smile.</p><p>Forever your girl,</p><div class="signature">Samhitha ❤️</div></div></div>
+<div class="letter-modal" id="letterModal"><article class="paper letter-paper" id="printableLetter"><button class="x" id="closeLetter" aria-label="Close letter">×</button><h3>My dearest <span data-personal="husband">Jagan</span>,</h3>
+<p>Happy Birthday, my love.</p><p>I have been thinking about what I could possibly give you that would tell you how much you mean to me. And eventually, I realised that what I really wanted to give you was a little piece of my heart that you could come back to whenever you wanted.</p>
+<p>There is something so beautiful about wishing you this year. I get to call you my husband. Even writing those words makes me smile.</p><p>Sometimes I think about how two people can spend so much of their lives not knowing each other, and then one day, somehow, become such an important part of each other's world. And now, here we are. You and me. Husband and wife.</p>
+<p>I want you to know how deeply I admire you. I admire your intelligence, your determination, the way you take your responsibilities seriously and the dreams you carry in your heart. I am proud of the things you have achieved, but I am equally proud of the effort you put in when nobody is watching. And I hope you know that you never have to earn my love through your achievements.</p>
+<p>I love the hardworking, ambitious man you are. But I also love the silly you. The tired you. The quiet you. The you who doesn't have everything figured out. You don't always have to be strong with me. You can just be Jagan.</p>
+<p>As we begin this beautiful journey of married life, I know we still have so much to learn about each other. There will be wonderful days. There will be difficult ones. There will be little misunderstandings, lots of laughter and probably a few arguments about things that won't matter ten minutes later. But through all of it, I want us to keep finding our way back to each other.</p>
+<p>I want us to build a home where we can both be ourselves. A home filled with laughter, respect, affection, understanding and all the little things that make a life beautiful.</p><p>I want to know all the stories you haven't told me yet. I want to see the places you dream about. I want to celebrate your victories and sit beside you when things don't go according to plan. I want to watch you grow, change, succeed, discover new dreams and become even more of the wonderful man you already are.</p>
+<p>And someday, when we are much older, I hope we look at each other and smile at how beautifully our little story turned out.</p><p>On your birthday, I wish you good health, a peaceful heart, the courage to chase your dreams and countless reasons to smile. May life be gentle with you. May your hard work take you where you want to go. May you always feel loved, appreciated and understood.</p>
+<p>And whenever you forget how special you are, I hope you come back to this little corner of the internet and remember that somewhere in this world, there is a woman who is incredibly happy that you were born.</p><p>That woman is your wife. And she loves you more than these words could ever explain.</p>
+<p>Happy Birthday, my dear husband. Here's to your dreams, our little world, and all the beautiful tomorrows waiting for us.</p><p>With all my love,</p><div class="signature">Your Samhitha.</div>
+<p lang="te" class="telugu letter-ps">మీకు ఒక చిన్న విషయం చెప్పనా?<br><br>మీ భార్యగా మీకు పుట్టినరోజు శుభాకాంక్షలు చెప్పడం<br>నాకు ఎంత సంతోషంగా ఉందో మాటల్లో చెప్పలేను.<br><br>మీతో కలిసి నవ్వుతూ, మిమ్మల్ని ఆటపట్టిస్తూ,<br>మీ కలలు నిజమవుతుంటే చూస్తూ,<br>ఇలా ఎన్నో పుట్టినరోజులు మీ పక్కనే ఉండాలని ఉంది.<br><br>ఎప్పటికీ మీ<br><span data-personal="teluguSignature">సంహిత</span>.</p><figure id="handwrittenLetterFigure" hidden><img id="handwrittenLetterImage" alt="A handwritten letter from Samhitha" loading="lazy" decoding="async" /></figure><button class="text-btn letter-read" id="readLetter">Read again</button><button class="text-btn letter-read" id="saveLetter">Save my letter</button><button class="text-btn letter-read" id="printLetter">Print letter</button></article></div>
 <script src="assets/breath.js" defer></script>
 <script src="assets/celebration.js" defer></script>
 <script src="assets/scene3d.js" type="module"></script>

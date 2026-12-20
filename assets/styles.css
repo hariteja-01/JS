@@ -377,3 +377,177 @@ section>.title,section>.lead,section>.final-copy{text-shadow:0 2px 12px rgba(0,0
  body::after{background:radial-gradient(ellipse 90% 23% at 50% 50%,rgba(3,5,12,.42),transparent)}
 }
 #micStatus{margin-top:18px;position:relative;top:10px}
+
+/* In Every Lifetime — intimate wine, silk and antique-gold art direction. */
+:root{--wine:#351522;--burgundy:#641e32;--silk:#fff8ee;--jasmine:#fffcf5;--antique:#c49a55;--blush:#ebc8c1;--rosewood:#945663;--navy:#111b2d}
+body{background:#351522;color:#fff8ee}body::after{background:radial-gradient(ellipse 75% 42% at 50% 48%,rgba(53,21,34,.08),rgba(53,21,34,.63) 78%,rgba(53,21,34,.84))}
+#webgl-canvas{opacity:.24;mix-blend-mode:screen}.stars{opacity:.15}.progress{background:linear-gradient(90deg,#945663,#c49a55,#ebc8c1)}
+section>.section-no,section>.title,section>.lead,section>.hero-message,section>.final-copy,section>.initials{background:rgba(53,21,34,.72);border-color:rgba(196,154,85,.25)}
+.title{font-family:var(--serif);font-weight:500}.script{color:#ebc8c1}.gold{color:#e3c07e}.btn{background:linear-gradient(135deg,#7a3044,#511b30);border-color:rgba(196,154,85,.72);color:#fff8ee;box-shadow:0 10px 34px rgba(25,5,13,.26)}.btn:hover{background:#7c3146;border-color:#e1bd78}
+#opening{background:radial-gradient(ellipse at 50% 46%,#fffdf8,#fff8ee 75%,#f0e2d2);color:#351522}#opening .eyebrow{color:#945663}#opening .lead{color:#641e32}#opening .opening-telugu{color:#641e32}
+.telugu{font-family:'Noto Serif Telugu','Nirmala UI','Gautami',serif;line-height:1.9;letter-spacing:.01em;color:#f3d7bb;font-size:clamp(1.12rem,3vw,1.55rem)}
+.continue-silent{display:block;margin:12px auto;color:#641e32;min-height:44px}.intro-lines{font:clamp(1.25rem,3.2vw,2.2rem)/1.55 var(--serif);color:#fffcf5}.intro-lines p{margin:.18em 0;opacity:0;animation:line-arrive .7s ease forwards}.intro-lines p:nth-child(2){animation-delay:.35s}.intro-lines p:nth-child(3){animation-delay:.7s}.intro-lines p:nth-child(4){animation-delay:1.05s}.intro-lines p:nth-child(5){animation-delay:1.4s}.intro-lines p:nth-child(6){animation-delay:1.75s}@keyframes line-arrive{to{opacity:1;transform:translateY(0)}}
+#wedding{background:radial-gradient(ellipse at 50% 45%,rgba(128,75,61,.38),transparent 65%)}.wedding-lines{font:clamp(1.4rem,4vw,2.7rem)/1.55 var(--serif);color:#fff8ee}.wedding-lines p+p{color:#ebc8c1}
+.promise-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:900px;margin:2rem auto}.promise-item{min-height:74px;display:flex;align-items:center;gap:16px;text-align:left;padding:16px 20px;border:1px solid rgba(196,154,85,.32);background:rgba(255,248,238,.055);color:#fff8ee;font:1rem/1.5 var(--sans);cursor:pointer;transition:background .3s,border .3s,transform .3s}.promise-item:hover,.promise-item.is-kept{background:rgba(196,154,85,.14);border-color:#c49a55;transform:translateY(-2px)}.promise-step{font:1.5rem var(--serif);color:#d6b16d}.promise-item:last-child{grid-column:1/-1}
+#voucher{background:rgba(17,27,45,.35)}.voucher-paper{max-width:660px;margin:auto;padding:clamp(24px,5vw,48px);color:#351522;background:#fff8ee;border:1px solid #c49a55;outline:1px solid rgba(196,154,85,.38);outline-offset:6px;text-align:left;box-shadow:0 24px 80px #12081055}.voucher-paper ul{columns:2;line-height:1.9;padding-left:1.2em}.voucher-paper p:last-of-type{font-family:var(--serif);font-style:italic}.dream{width:100%;min-height:75px;display:flex;align-items:center;gap:16px;text-align:left;color:#fff8ee;cursor:pointer}.dream.chosen{border-color:#c49a55;background:rgba(196,154,85,.18)}.dream-index{font:1.25rem var(--serif);color:#d5b36e}.dream .check{margin-left:auto;opacity:0}.dream.chosen .check{opacity:1}
+.letter-modal .paper{font-family:var(--serif);font-size:1.13rem;line-height:1.85}.letter-modal .paper p{margin:0 0 1em}.letter-modal .signature{font-family:var(--script);font-size:2rem}.letter-ps{color:#641e32!important}.letter-read{color:#641e32;min-height:44px;margin:1rem .4rem 0;text-decoration:underline;text-underline-offset:4px}.note-modal .x,.letter-modal .x{position:sticky;float:right;top:0;z-index:4}.wedding-chapter>.section-no{color:#edcf94}
+@media(max-width:650px){.promise-list{grid-template-columns:1fr;gap:9px}.promise-item:last-child{grid-column:auto}.voucher-paper ul{columns:1}.intro-lines p{font-size:clamp(1.32rem,6vw,1.8rem)}.telugu{overflow-wrap:anywhere}}
+@media print{body>*:not(.letter-modal){display:none!important}.letter-modal{position:static!important;display:block!important;overflow:visible!important;background:white!important;padding:0!important}.letter-modal .paper{max-width:none!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:18mm!important;background:white!important;color:#241c2b!important;box-shadow:none!important;border:0!important;font-size:12pt!important;line-height:1.65!important}.letter-modal .x,.letter-read{display:none!important}.letter-ps{font-family:serif!important;color:#351522!important}.letter-paper::after{display:none!important}@page{size:A4;margin:14mm}}
+@media(prefers-reduced-motion:reduce){.intro-lines p{opacity:1;animation:none}}
+.initials{font:500 clamp(4rem,13vw,9rem) var(--serif);color:#fff8ee;cursor:pointer}.final-jagan{font:600 .9rem var(--sans);letter-spacing:.5em;color:#e3c07e}.final-hug{line-height:2;color:#fff8ee}.final-hug a{color:#ebc8c1;text-underline-offset:5px}.hidden-jasmine{position:absolute;right:8%;top:12%;width:44px;height:44px;border:0;background:transparent;color:#c49a55;font-size:25px;opacity:.45;cursor:pointer}.hidden-jasmine:focus-visible{opacity:1}.love-toast{position:fixed;z-index:150;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,16px);width:min(92vw,520px);padding:18px 22px;background:#fff8ee;color:#351522;border:1px solid #c49a55;box-shadow:0 12px 50px #0008;text-align:center;font:1.18rem/1.5 var(--serif);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}.love-toast.shown{opacity:1;transform:translate(-50%,0)}.letter-ps-egg{margin:18px auto;border:0;background:none;color:#ebc8c1;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
+@font-face{font-family:'Noto Serif Telugu';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/noto-serif-telugu-telugu-400-normal.woff2') format('woff2');unicode-range:U+0C00-0C7F}
+.gallery-heart{display:block;margin:12px auto 0;width:48px;height:48px;border:1px solid rgba(196,154,85,.32);border-radius:50%;background:transparent;color:#ebc8c1;font-size:25px;cursor:pointer;transition:transform .3s,color .3s}.gallery-heart:hover{transform:scale(1.12);color:#c49a55}
+@media print{body.voucher-print>*:not(main){display:none!important}body.voucher-print main>section:not(#voucher){display:none!important}body.voucher-print #voucher{display:flex!important;position:static!important;min-height:0!important;padding:12mm!important;background:#fff!important;color:#351522!important}body.voucher-print #voucher>.section-no,body.voucher-print #voucher>.title{display:none!important}body.voucher-print .voucher-paper{max-width:none!important;width:100%!important;box-shadow:none!important}}
+
+/* Creative-director pass: strip the repeated interface chrome; let type, skin and photographs carry the story. */
+#opening.gone{transition:opacity .52s ease,visibility 0s .52s}
+section>.section-no{border:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;border-radius:0;text-shadow:none;letter-spacing:.22em;color:#d2ad6c}
+section>.title,section>.hero-message,section>.final-copy{padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+section>.title,section>.lead,section>.final-copy{text-shadow:none}
+section>.lead{padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+.intro-lines p{opacity:0;animation-play-state:paused;transform:translateY(12px)}
+#introduction.in-view .intro-lines p{animation-play-state:running}
+#introduction{background:radial-gradient(ellipse at 50% 42%,rgba(100,30,50,.22),transparent 54%)}
+#introduction .section-no{color:#d4b779}
+#introduction .title{max-width:900px}
+#introduction .lead{max-width:670px}
+#celebration{background:linear-gradient(180deg,#f7eee1,#fff8ee 56%,#f1e4d7);color:#351522}
+#celebration .section-no{color:#945663}#celebration .title{color:#351522}#celebration .title .script{color:#945663}#celebration .lead,#celebration .small{color:#5a4146}#celebration .btn.ghost{color:#351522;border-color:#945663;background:transparent}
+#balloons{background:radial-gradient(ellipse at 50% 40%,rgba(148,86,99,.16),transparent 62%)}
+#balloons .balloon-note{max-width:620px;min-height:100px;color:#f1d9bb;font-size:clamp(25px,4vw,38px)}
+#wedding{min-height:90svh;background:#fff8ee;color:#351522;overflow:hidden}
+#wedding .section-no{color:#945663}#wedding .title{color:#351522}#wedding .title .script,#wedding .script{color:#945663}#wedding .lead{color:#513944}#wedding .wedding-lines{font-size:clamp(1.35rem,3.2vw,2.45rem);text-align:center}#wedding .wedding-lines p:first-child{color:#684c4e}#wedding .wedding-lines p+p{color:#641e32}
+#memories{background:linear-gradient(180deg,#351522,#28131d 70%,#351522)}#memories .lead{max-width:650px}
+#reasons{background:#f6ede2;color:#351522}#reasons .section-no{color:#945663}#reasons .title{color:#351522}#reasons .title .script{color:#945663}#reasons .lead{color:#59434a}
+#reasons .flip{border-radius:2px;border-color:rgba(100,30,50,.18);background:#fff9ef;box-shadow:0 7px 20px rgba(53,21,34,.07)}#reasons .flip-face{color:#351522}#reasons .flip-back{background:#641e32;color:#fff8ee;border-radius:0}
+#hero{background:#111b2d;color:#fff8ee}#hero .hero-message{max-width:850px}
+#notes{background:radial-gradient(ellipse at 50% 42%,rgba(100,30,50,.28),transparent 62%)}
+#chapter{background:#fff8ee;color:#351522}#chapter .section-no{color:#945663}#chapter .title{color:#351522}#chapter .title .script{color:#945663}#chapter .lead{color:#59434a}
+#chapter .bucket-list{grid-template-columns:1fr;max-width:740px;gap:0;border-top:1px solid rgba(100,30,50,.18)}#chapter .dream{border:0;border-bottom:1px solid rgba(100,30,50,.18);border-radius:0;background:transparent;box-shadow:none;padding:17px 8px;color:#351522;min-height:65px}#chapter .dream:hover,#chapter .dream.chosen{transform:none;background:rgba(100,30,50,.045)}#chapter .dream-index{color:#945663}#chapter .check{color:#641e32}
+#promises{background:#351522}#promises .promise-item{background:transparent;border:0;border-bottom:1px solid rgba(235,200,193,.2);padding:17px 8px}#promises .promise-item:first-child{border-top:1px solid rgba(235,200,193,.2)}#promises .promise-item:hover,#promises .promise-item.is-kept{transform:none;background:rgba(255,248,238,.055)}
+#voucher{background:#111b2d}
+#letter{background:radial-gradient(ellipse at 50% 55%,rgba(100,30,50,.22),transparent 60%)}
+#finale{background:#351522}
+.balloon-note{transition:opacity .32s ease,transform .32s ease}
+@media(max-width:650px){
+ .nav-dots{display:none!important}
+ #introduction{min-height:100svh;padding-top:7rem;padding-bottom:7rem}
+ .intro-lines{max-width:32rem}
+ .intro-lines p{font-size:clamp(1.26rem,5.8vw,1.65rem);line-height:1.45}
+ #celebration{min-height:auto;padding-block:5.5rem}
+ #wedding{min-height:auto;padding-block:6rem}
+ #wedding .section-no:last-child{max-width:20rem;text-align:center;font-size:.68rem;line-height:1.7}
+ #chapter .bucket-list{margin-top:1rem}
+ #promises .promise-list{width:100%}
+ #voucher .voucher-paper{outline-offset:4px}
+}
+@media(prefers-reduced-motion:reduce){.intro-lines p{animation:none!important;opacity:1;transform:none}}
+.music svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.music.playing{animation:none}.music:hover{background:rgba(100,30,50,.92)}
+.hidden-jasmine svg{display:block;width:25px;height:25px;margin:auto}
+.intro-lines p{animation-duration:.45s}.intro-lines p:nth-child(1){animation-delay:0s}.intro-lines p:nth-child(2){animation-delay:.16s}.intro-lines p:nth-child(3){animation-delay:.32s}.intro-lines p:nth-child(4){animation-delay:.48s}.intro-lines p:nth-child(5){animation-delay:.64s}.intro-lines p:nth-child(6){animation-delay:.8s}
+#reasons .flip{height:164px;border-radius:0;box-shadow:none}.flip-face{border-radius:0!important}.flip-face::after{display:none}
+#reasons .flip-face{background:#fff9ef!important;border:1px solid rgba(100,30,50,.2)!important;color:#351522!important;box-shadow:0 5px 14px rgba(53,21,34,.06)!important}
+#reasons .flip-back{background:#641e32!important;color:#fff8ee!important;border-color:#641e32!important;font-size:clamp(16px,1.2vw,19px);line-height:1.45}
+#reasons .num{font:500 13px var(--sans);letter-spacing:.16em;color:#945663;line-height:1.2;margin-bottom:12px}
+.reason-prompt{font:500 clamp(22px,2.2vw,30px)/1.1 var(--serif);color:#351522}.tap{margin-top:12px;color:#80696b;font-size:9px;letter-spacing:.13em}
+#wedding .telugu{color:#641e32}
+#hero .plane,#hero .ocean,#hero .ship{display:none!important}#hero{background:radial-gradient(ellipse at 50% 38%,rgba(49,70,98,.38),transparent 60%),#111b2d}#hero .hero-message{max-width:760px}#hero blockquote{font:400 clamp(1.1rem,2vw,1.45rem)/1.8 var(--serif);text-align:left;color:#f4ecdf}#hero blockquote p{margin:0 0 1em}#hero blockquote p:last-child{margin-bottom:0}#hero .gold{margin-top:24px;color:#e2c181;letter-spacing:.04em}
+#notes .jar-wrap{transform:scale(.96)}
+@media(max-width:650px){#reasons .flip{height:170px}#hero blockquote{line-height:1.72}}
+.reveal{filter:blur(1.5px);transform:translateY(12px);transition:opacity .62s var(--ease-soft),transform .62s var(--ease-lux),filter .42s var(--ease-soft)}
+.reveal.in{filter:blur(0);transform:none}
+.note-modal:not(.show),.letter-modal:not(.show){pointer-events:none}.note-modal.show,.letter-modal.show{pointer-events:auto}
+#wedding .telugu{color:#641e32!important}
+.secret-replay{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:0}.secret-replay:empty{display:none}.secret-replay button{padding:9px 13px;min-height:40px;border:0;border-bottom:1px solid rgba(196,154,85,.38);background:transparent;color:#ebc8c1;font:500 11px var(--sans);letter-spacing:.06em;cursor:pointer}.secret-replay button:hover{color:#fff8ee;border-color:#c49a55}
+.secret-reason{max-width:640px;margin:28px auto 0;text-align:center;color:#641e32;font:clamp(1.15rem,2.5vw,1.55rem)/1.55 var(--serif)}.secret-reason span{font-family:var(--script);font-size:1.65em;color:#945663}
+#celebration .tier{background:linear-gradient(90deg,#dfd1bd,#fffaf1 46%,#ddcbb4);box-shadow:inset 0 12px #fffdf8,inset 0 -5px #c49a55,0 13px 22px rgba(68,39,34,.14)}#celebration .icing{background:#fffdf7;border:1px solid rgba(196,154,85,.42)}#celebration .candle{background:repeating-linear-gradient(45deg,#c49a55 0 4px,#fffaf1 4px 9px)}#celebration .plate{background:linear-gradient(#fffaf1,#c49a55 50%,#8a6b3d);opacity:.9}
+.final-photo{width:min(250px,62vw);aspect-ratio:3/4;margin:12px auto 24px;padding:7px;background:#fff8ee;box-shadow:0 18px 60px rgba(0,0,0,.28);transform:rotate(-1.2deg)}.final-photo img{display:block;width:100%;height:100%;object-fit:contain;background:#efe3d1}.final-photo.in{animation:final-photo-reveal .8s var(--ease-lux) both}@keyframes final-photo-reveal{from{opacity:0;transform:translateY(14px) rotate(-3deg)}to{opacity:1;transform:translateY(0) rotate(-1.2deg)}}
+section>.initials{padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none;box-shadow:none;color:#e1bd77;text-shadow:none}
+.final-copy .telugu{font-size:clamp(1.2rem,3.2vw,1.55rem)}
+@media(max-width:650px){.final-photo{width:min(200px,54vw);margin-block:8px 18px}}
+
+/* Final storytelling pass: a single thread through five acts, with no new chapter chrome. */
+.opening-greeting{display:flex;flex-direction:column;gap:2px;margin:0 auto 18px;color:#641e32;font:400 clamp(1rem,2.5vw,1.2rem)/1.35 'Noto Serif Telugu',serif}.opening-greeting span{opacity:0;animation:greeting-soft .35s ease forwards}.opening-greeting span:nth-child(2){animation-delay:.16s}.opening-greeting span:nth-child(3){animation-delay:.32s}.opening-greeting span:nth-child(4){animation-delay:.48s}@keyframes greeting-soft{to{opacity:1}}
+#opening .opening-copy h1{max-width:640px;margin-inline:auto}#opening .opening-copy .lead{max-width:580px;margin-bottom:10px;font-size:clamp(1.15rem,3vw,1.55rem)}#opening .opening-copy .small{color:#76545b;margin:0 0 20px}
+.newlywed-interlude{width:min(680px,100%);margin:34px auto 16px;padding:25px 0 25px 22px;border-left:1px solid #c49a55;text-align:left}
+.newlywed-interlude h3{font:500 clamp(1.4rem,3.2vw,2.1rem)/1.15 var(--serif);color:#351522;margin:0 0 16px}
+.newlywed-interlude ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.newlywed-interlude li{font:400 clamp(1rem,1.5vw,1.18rem)/1.5 var(--serif);color:#624950}
+.wedding-close{font:500 clamp(1.25rem,2.7vw,1.85rem)/1.45 var(--serif);color:#641e32;max-width:670px;text-align:center}
+#celebration .tell-wish{display:block;margin:2px auto 18px;color:#641e32;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+#celebration .cake-postscript{max-width:520px;margin:12px auto;color:#945663;font-size:clamp(1.35rem,3vw,2rem)}
+#hero .hero-letter{max-width:750px;margin:18px auto 0}
+#hero .hero-thesis{font:500 clamp(1.35rem,3vw,2.15rem)/1.4 var(--serif);text-align:center;margin:28px auto 40px}
+#hero .hero-thesis span{color:#e2c181}
+#hero .hero-qualities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 22px;max-width:650px;margin:0 auto;text-align:center}
+#hero .hero-qualities span{font:400 clamp(1rem,1.7vw,1.28rem)/1.35 var(--serif);color:#e8d9c5}
+#hero .hero-love{margin:38px auto 52px;text-align:center;font:italic clamp(1.55rem,3.4vw,2.45rem)/1.2 var(--serif);color:#e2c181}
+#hero .hero-essential{text-align:center;font:400 clamp(1.3rem,2.8vw,2rem)/1.45 var(--serif);margin:0 auto 52px}
+#hero .hero-essential strong{font-weight:600;color:#fff8ee}
+#hero .gold{font:italic clamp(1.2rem,2vw,1.5rem)/1.55 var(--serif);text-align:center}
+#hero .hero-message{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.future-secret{max-width:740px;width:100%;margin:32px auto 0;border-top:1px solid rgba(100,30,50,.22);border-bottom:1px solid rgba(100,30,50,.22);padding:15px 4px;text-align:center;color:#351522}
+.future-secret summary{cursor:pointer;list-style:none;color:#945663;font:500 1rem var(--sans);min-height:44px;display:grid;place-items:center}
+.future-secret summary::-webkit-details-marker{display:none}.future-secret summary::after{content:'＋';margin-left:8px;color:#c49a55}.future-secret[open] summary::after{content:'−'}
+.future-secret .telugu{color:#641e32!important;white-space:pre-line;margin:.5em auto}
+.future-secret p:last-child{font:italic 1.05rem var(--serif);color:#684c4e}
+#voucher{background:#111b2d;color:#351522;overflow:visible}
+#voucher .section-no{color:#e2c181}#voucher .title{color:#fff8ee}#voucher .title .script{color:#ebc8c1}
+.keepsake-sheet{position:relative;width:min(760px,100%);padding:clamp(28px,5vw,62px);background:#fff8ee;color:#351522;border:1px solid #c49a55;outline:1px solid rgba(196,154,85,.4);outline-offset:6px;box-shadow:0 20px 55px rgba(0,0,0,.2);text-align:center}
+.keepsake-sheet::before{content:'';position:absolute;inset:11px;border:1px solid rgba(196,154,85,.36);pointer-events:none}
+.certificate-kicker{font:500 .7rem var(--sans);letter-spacing:.17em;text-transform:uppercase;color:#945663;margin:0 0 18px}
+.keepsake-sheet h3{font:500 clamp(1.65rem,4vw,2.55rem)/1.15 var(--serif);color:#351522;margin:0 auto 15px}
+.keepsake-sheet>p:not(.certificate-kicker){font:400 1.15rem/1.5 var(--serif);margin:13px auto}
+.certificate-honours{max-width:580px;margin:18px auto;padding:0;list-style:none;text-align:left;display:grid;gap:8px}
+.certificate-honours li{font:400 clamp(1rem,2vw,1.2rem)/1.4 var(--serif);color:#553d45}
+.certificate-honours li::before{content:'—';color:#c49a55;margin-right:10px}
+.certificate-rating{font:500 clamp(1rem,2vw,1.15rem)/1.8 var(--sans)!important;color:#641e32;letter-spacing:.015em}
+.certificate-signature{font:italic 1.35rem/1.5 var(--serif);color:#641e32;margin:22px 0 8px}
+.certificate-signature small{display:block;margin-top:5px;font:500 .62rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#945663}
+.privilege-addendum{margin:20px auto 0;border-top:1px solid rgba(100,30,50,.2);padding-top:12px;text-align:left}
+.privilege-addendum summary{cursor:pointer;text-align:center;color:#945663;font:500 .92rem var(--sans);min-height:44px;display:grid;place-items:center}
+.privilege-addendum ul{columns:2;margin:8px auto;padding-left:20px;line-height:1.8;font:400 1rem/1.8 var(--serif)}
+.privilege-addendum>p{font:italic .95rem var(--serif);text-align:center;color:#684c4e}
+.keepsake-actions{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;margin:30px auto 70px}
+#voucher .keepsake-actions .btn.ghost{background:transparent;color:#fff8ee;border-color:rgba(226,193,129,.65)}
+.wallpaper-keepsake{width:min(920px,100%);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(24px,7vw,90px);row-gap:14px;margin:0 auto;text-align:left;color:#fff8ee}
+.wallpaper-copy .section-no{margin:0 0 10px;color:#e2c181;font-size:.62rem}
+.wallpaper-copy h3{font:500 clamp(1.7rem,4vw,2.7rem)/1.15 var(--serif);margin:0 0 10px;color:#fff8ee}
+.wallpaper-copy h3 .script{color:#ebc8c1}
+.wallpaper-copy>p:last-child{font:400 1rem/1.55 var(--sans);color:#d8d1c6}
+#wallpaperPreview{grid-column:2;grid-row:1 / span 3;display:block;width:min(190px,36vw);height:auto;aspect-ratio:9/20;object-fit:cover;border:5px solid #fff8ee;box-shadow:0 15px 45px rgba(0,0,0,.32);background:#351522}
+.wallpaper-instructions{grid-column:1;grid-row:2;font:400 .84rem/1.5 var(--sans);color:#d8d1c6;max-width:500px}
+#saveWallpaper{grid-column:1;grid-row:3;justify-self:start;color:#ebc8c1;min-height:44px;text-underline-offset:4px}
+#finale .real-surprise{position:relative;z-index:3;width:min(520px,100%);margin:38px auto 0}
+.folded-last-note{min-height:48px;color:#f1d9bb;border-bottom:1px solid rgba(196,154,85,.5);padding:0 12px}
+#finalNoteContent{padding:22px 0 0;animation:note-arrive .45s ease both}
+#finalNoteContent p{font:400 clamp(1.2rem,2.2vw,1.55rem)/1.5 var(--serif);margin:.4em auto}
+#finalNoteContent .script{font-size:clamp(1.7rem,4vw,2.4rem);color:#e2c181}
+#finalNoteContent .btn{margin:18px auto}
+.real-world-reveal{padding:16px 0;color:#fff8ee;animation:note-arrive .7s var(--ease-lux) both}
+.real-world-reveal p{margin:.4em auto;font:400 clamp(1.2rem,2.4vw,1.65rem)/1.55 var(--serif)}.real-world-reveal p:first-child{font-family:var(--script);font-size:2rem;color:#ebc8c1}
+@keyframes note-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){
+ .opening-greeting{font-size:clamp(.92rem,4.5vw,1.06rem);margin-bottom:10px}
+ .newlywed-interlude{margin:24px auto 8px;padding:18px 0 18px 16px}
+ .newlywed-interlude ul{gap:7px}
+ #hero .hero-qualities{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 12px}
+ #hero .hero-love{margin:26px auto 34px}#hero .hero-essential{margin-bottom:34px}
+ .keepsake-actions{margin:26px auto 52px;gap:12px}
+ .wallpaper-keepsake{grid-template-columns:1fr;justify-items:center;text-align:center;row-gap:12px}
+ .wallpaper-copy,.wallpaper-instructions{grid-column:1;grid-row:auto}
+ #wallpaperPreview{grid-column:1;grid-row:auto;width:min(168px,46vw)}
+ #saveWallpaper{grid-column:1;grid-row:auto;justify-self:center}
+ .privilege-addendum ul{columns:1}
+}
+@media print{
+ body.voucher-print>*:not(main){display:none!important}body.voucher-print main>section:not(#voucher){display:none!important}
+ body.voucher-print #voucher{display:block!important;position:static!important;min-height:0!important;height:auto!important;padding:0!important;overflow:visible!important;background:white!important;color:#351522!important}
+ body.voucher-print #voucher>.section-no,body.voucher-print #voucher>.title,body.voucher-print .keepsake-actions,body.voucher-print .wallpaper-keepsake{display:none!important}
+ body.voucher-print .keepsake-sheet{width:100%!important;max-width:none!important;margin:0!important;outline:0!important;box-shadow:none!important;break-inside:avoid;background:#fff8ee!important;color:#351522!important;padding:15mm!important}
+ body.voucher-print .privilege-addendum ul{columns:2!important}
+ #letterModal .letter-paper{font-family:var(--serif)!important;orphans:3;widows:3}
+ #letterModal .letter-paper>p,#letterModal .letter-paper>h3,#letterModal .letter-paper>.signature{break-inside:avoid}
+ #letterModal .letter-paper .letter-ps{font-family:'Noto Serif Telugu',serif!important}
+}
+@media(prefers-reduced-motion:reduce){.opening-greeting span{opacity:1;animation:none}}

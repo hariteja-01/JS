@@ -1,4 +1,26 @@
-import Lenis from 'lenis';
+let Lenis;
+try {
+  Lenis = (await import('lenis')).default;
+} catch (error) {
+  // Progressive enhancement: native scrolling, chapter progress and every interaction stay available offline.
+  Lenis = class NativeScrollFallback {
+    constructor() { this.velocity = 0; }
+    raf() {}
+    resize() {}
+    start() {}
+    stop() {}
+    on() {}
+    destroy() {}
+    scrollTo(target, options = {}) {
+      if (typeof target === 'number') { window.scrollTo({ top: target, behavior: options.immediate ? 'auto' : 'smooth' }); return; }
+      const element = typeof target === 'string' ? document.querySelector(target) : target;
+      if (!element) return;
+      const top = element.getBoundingClientRect().top + window.scrollY - (options.offset || 0);
+      window.scrollTo({ top, behavior: options.immediate ? 'auto' : 'smooth' });
+    }
+  };
+  document.documentElement.classList.add('lenis-unavailable');
+}
 
 const root = document.documentElement;
 const body = document.body;
@@ -125,8 +147,15 @@ navLinks.forEach(link => {
     const target = link.getAttribute('href');
     if (!target?.startsWith('#')) return;
     event.preventDefault();
+    if (window.location.hash !== target) window.history.pushState({ birthdayChapter: target }, '', target);
     scrollTo(target);
   });
+});
+
+window.addEventListener('popstate', () => {
+  const target = window.location.hash;
+  if (target && document.querySelector(target)) scrollTo(target);
+  else scrollTo(0);
 });
 
 window.addEventListener('pointermove', onPointerMove, { passive: true });
