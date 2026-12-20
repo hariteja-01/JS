@@ -297,9 +297,9 @@ section{padding:clamp(92px,11vh,132px) max(22px,6vw);scroll-margin-top:0}
 .polaroid.is-hovered{transform:perspective(1200px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-4px) rotate(0deg);box-shadow:0 48px 120px rgba(0,0,0,.55),0 0 50px rgba(232,198,117,.12)}
 .letter-envelope{transform:perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transition:transform .55s var(--ease-lux),box-shadow .55s ease}
 .letter-envelope.is-hovered{box-shadow:0 34px 110px rgba(0,0,0,.62),0 0 55px rgba(232,198,117,.16)}
-.note-chip{transform:perspective(700px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotate(var(--rest-rotate,0deg));transform-origin:50% 100%;background:linear-gradient(145deg,#fff8df,#efdba6);border:1px solid rgba(255,255,255,.55)}
+.note-chip{position:absolute;left:var(--note-x);top:var(--note-y);transform:translate(-50%,-50%) perspective(700px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotate(var(--rest-rotate,0deg));transform-origin:50% 100%;background:linear-gradient(145deg,#fff8df,#efdba6);border:1px solid rgba(255,255,255,.55)}
 .note-chip::before{content:"";position:absolute;inset:0 0 auto;height:55%;clip-path:polygon(0 0,50% 72%,100% 0);background:linear-gradient(145deg,#fff9e6,#e6cb8c);transform-origin:50% 0;transition:transform .5s var(--ease-lux);z-index:-1}
-.note-chip:hover,.note-chip.is-hovered{transform:perspective(700px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-9px) rotate(0deg)!important}
+.note-chip:hover,.note-chip.is-hovered{transform:translate(-50%,calc(-50% - 9px)) perspective(700px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotate(0deg)!important}
 .note-chip:hover::before,.note-chip.is-hovered::before{transform:rotateX(38deg)}
 .note-chip.opened::before{transform:rotateX(72deg)}
 .promise-particle{position:absolute;left:50%;top:50%;width:var(--size);height:var(--size);border-radius:50%;background:#ffe6a3;box-shadow:0 0 10px #f4c95d;pointer-events:none;z-index:8;animation:promise-particle .9s var(--ease-lux) var(--delay) forwards}
@@ -347,9 +347,9 @@ section{padding:clamp(92px,11vh,132px) max(22px,6vw);scroll-margin-top:0}
  .nav-dots{right:7px;gap:0}.nav-dots::before{right:14px}.nav-dots a{width:29px;height:30px}.nav-dots a::before{right:2px}.nav-label{display:none}.nav-number{font-size:8px}
  .note-chip{width:64px;height:38px}.letter-envelope{height:220px}.letter-modal,.note-modal{padding:16px}
 }
-@media(hover:none){.tilt::before{display:none}.tilt{transform:none!important}.polaroid{transform:rotate(-.7deg)}.note-chip{transform:rotate(var(--rest-rotate,0deg))!important}}
+@media(hover:none){.tilt::before{display:none}.tilt{transform:none!important}.polaroid{transform:rotate(-.7deg)}.note-chip{transform:translate(-50%,-50%) rotate(var(--rest-rotate,0deg))!important}}
 @media(prefers-reduced-motion:reduce){
- .reveal{opacity:1;filter:none;transform:none;transition:none}.tilt,.tilt::before{transition:none}.tilt,.polaroid,.letter-envelope,.note-chip,.dream,.hero-message{transform:none!important}.tilt::before{display:none}.gallery-depth img{transition:none}.nav-label{transition:none}
+ .reveal{opacity:1;filter:none;transform:none;transition:none}.tilt,.tilt::before{transition:none}.tilt,.polaroid,.letter-envelope,.dream,.hero-message{transform:none!important}.note-chip{transform:translate(-50%,-50%) rotate(var(--rest-rotate,0deg))!important}.tilt::before{display:none}.gallery-depth img{transition:none}.nav-label{transition:none}
 }
 .note-chip{isolation:isolate}.note-chip>span{position:relative;z-index:3}.note-chip::before{z-index:1}.note-chip::after{z-index:2}
 @media(max-width:650px){.nav-dots{display:flex}}
@@ -453,6 +453,9 @@ section>.lead{padding:0;border:0;border-radius:0;background:transparent;backdrop
 #wedding .telugu{color:#641e32}
 #hero .plane,#hero .ocean,#hero .ship{display:none!important}#hero{background:radial-gradient(ellipse at 50% 38%,rgba(49,70,98,.38),transparent 60%),#111b2d}#hero .hero-message{max-width:760px}#hero blockquote{font:400 clamp(1.1rem,2vw,1.45rem)/1.8 var(--serif);text-align:left;color:#f4ecdf}#hero blockquote p{margin:0 0 1em}#hero blockquote p:last-child{margin-bottom:0}#hero .gold{margin-top:24px;color:#e2c181;letter-spacing:.04em}
 #notes .jar-wrap{transform:scale(.96)}
+/* The cards are positioned inside the jar body itself, not the larger jar-wrap. */
+#notes #noteChips{position:absolute;left:25px;right:25px;top:70px;height:300px;pointer-events:none}
+#notes #noteChips .note-chip{pointer-events:auto}
 @media(max-width:650px){#reasons .flip{height:170px}#hero blockquote{line-height:1.72}}
 .reveal{filter:blur(1.5px);transform:translateY(12px);transition:opacity .62s var(--ease-soft),transform .62s var(--ease-lux),filter .42s var(--ease-soft)}
 .reveal.in{filter:blur(0);transform:none}
