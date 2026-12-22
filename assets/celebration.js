@@ -5,6 +5,8 @@
   if (!canvas || !canvas.getContext) return;
   const ctx = canvas.getContext('2d');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // The visitor explicitly starts this celebration, so honor that choice even
+  // when the operating system requests reduced motion. Other page motion stays reduced.
   const palette = {
     gold: ['#ffe6a3', '#f4c95d', '#fff4c9', '#d9a83e'],
     pink: ['#ffb3c7', '#ffd9e3', '#f58fae', '#ffe9ef'],
@@ -26,6 +28,7 @@
   let animationFrame = 0;
   let duration = 14000;
   let mobile = width < 650;
+  let explicitMotionOptIn = false;
 
   const random = (min, max) => min + Math.random() * (max - min);
   const pick = values => values[Math.floor(Math.random() * values.length)];
@@ -463,15 +466,16 @@
     ctx.restore();
   }
 
-  function start(selectedMode = 'grand') {
+  function start(selectedMode = 'grand', { allowMotion = false } = {}) {
     clear();
     resize();
     mode = selectedMode;
+    explicitMotionOptIn = allowMotion;
     duration = selectedMode === 'finale' ? 9000 : 14000;
     reducedMotion.removeEventListener('change', onMotionPreference);
     reducedMotion.addEventListener('change', onMotionPreference);
     emit('night');
-    if (reducedMotion.matches) {
+    if (reducedMotion.matches && !allowMotion) {
       reducedMotion.removeEventListener('change', onMotionPreference);
       drawReducedHeart();
       emit('message');
@@ -494,7 +498,7 @@
   }
 
   function onMotionPreference() {
-    if (!running) return;
+    if (!running || explicitMotionOptIn) return;
     if (reducedMotion.matches) {
       drawReducedHeart();
       emit('message');
