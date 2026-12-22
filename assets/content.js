@@ -1,7 +1,7 @@
 /* Personal content configuration. Edit this file to personalize the keepsake. */
 window.LoveLetterContent={
  husband:'Jagan',wife:'Samhitha',preferredNicknames:[],teluguSignature:'సంహిత',weddingDate:'',birthdayDate:'',timeZone:'Asia/Kolkata',
- musicPath:'',voiceNotePath:'',birthdayVideoPath:'',handwrittenLetterPath:'',wallpaperPhotoPath:'images/02-you-and-me.jpg',wallpaperFocalPoint:'50% 42%',wallpaperCaption:'My favourite place will always be beside you.',
+ musicPath:'assets/background-music.mp3',voiceNotePath:'',birthdayVideoPath:'',handwrittenLetterPath:'',wallpaperPhotoPath:'images/02-you-and-me.jpg',wallpaperFocalPoint:'50% 42%',wallpaperCaption:'My favourite place will always be beside you.',
  openingLines:['ఏవండీ…','ఒక్క నిమిషం.','ఈరోజు మీకు చాలా ప్రత్యేకమైన రోజు కదా…','నాక్కూడా.'],
  cakePrompt:'Want to know what I wished for?',cakeWish:'For you to have a peaceful heart, good health, beautiful days, and the happiness you work so hard to create.',cakePostscript:'Also, a slightly bigger piece of cake for your wife.',
  finalSurpriseMode:'simple',
