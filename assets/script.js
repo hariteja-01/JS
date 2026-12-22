@@ -258,6 +258,6 @@ window.addEventListener('birthday:celebration-stage',event=>{
 });
 $('#celebrateAgain').addEventListener('click',()=>{
  const second=document.body.classList.contains('celebrating');document.body.classList.add('celebrating');resetCelebrationStages();if(window.Playhead)window.Playhead.scrollTo('#finale');else finale.scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'start'});$('#celebrationStatus').textContent=second?'Again and again, always you.':'A little universe of us…';
- if(window.BirthdayCelebration)window.BirthdayCelebration.start(second?'finale':'grand');else{finale.classList.add('stage-message','stage-final');if(!reducedMotion.matches){burst(180);tinyHearts(28)}}
+ if(window.BirthdayCelebration)window.BirthdayCelebration.start(second?'finale':'grand',{allowMotion:true});else{finale.classList.add('stage-message','stage-final');if(!reducedMotion.matches){burst(180);tinyHearts(28)}}
 });
 window.addEventListener('pagehide',()=>{clearInterval(finaleHeartTimer);window.BirthdayCelebration?.stop()});
