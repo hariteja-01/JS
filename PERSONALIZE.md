@@ -7,8 +7,7 @@ The site is plain HTML, CSS, and browser JavaScript. There is no build step. Sta
 - `husband`, `wife`, `teluguSignature`: names/signature used across the story and keepsakes.
 - `openingLines`: four short Telugu opening lines. Keep them in the same order; Telugu is rendered with the bundled local font.
 - `cakePrompt`, `cakeWish`, `cakePostscript`: the wish interaction copy.
-- `newlywedMoments`: ordinary, personal married-life memories. Replace these suggestions with things that are genuinely yours.
-- `reasonTitles`, `loveReasons`, `notes`, `balloonSecrets`, `promises`, `dreams`: edit freely; retain one reason per title and seven notes/promises if you want the existing layout and labels to match.
+- `reasonTitles`, `loveReasons`, `notes`, `balloonSecrets`, `dreams`: edit freely; retain one reason per title if you want the existing layout and labels to match.
 - `finalSurpriseMode`: `simple` (the default), `together`, or `long-distance`. The mode only changes the final invitation text; it does not assume where either person is.
 - `wallpaperPhotoPath`, `wallpaperFocalPoint`, `wallpaperCaption`: select one of the existing local photographs, tune the crop (`"50% 42%"`), and edit its short line. The generated 1440 × 3200 JPEG is made locally in the browser; images are not uploaded.
 - `photos`: the five existing local photographs, their captions, accessible descriptions, and focal points. Keep accurate descriptions and do not describe details that are not visible.
