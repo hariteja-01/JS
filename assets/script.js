@@ -2,11 +2,11 @@ const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelect
 const random=(min,max)=>min+Math.random()*(max-min);
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 // Opening
-$('#openSurprise').onclick=()=>{if($('#opening').classList.contains('gone'))return;const opening=$('#opening');document.querySelector('#introduction').classList.add('in-view');opening.classList.add('gone');opening.setAttribute('aria-hidden','true');opening.inert=true;document.body.classList.remove('locked');$('#openSurprise').blur();setTimeout(()=>window.Playhead?window.Playhead.scrollTo('#introduction'):$('#introduction').scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth'}),350)};
+$('#openSurprise').onclick=()=>{resumeMusic();if($('#opening').classList.contains('gone'))return;const opening=$('#opening');document.querySelector('#introduction').classList.add('in-view');opening.classList.add('gone');opening.setAttribute('aria-hidden','true');opening.inert=true;document.body.classList.remove('locked');$('#openSurprise').blur();setTimeout(()=>window.Playhead?window.Playhead.scrollTo('#introduction'):$('#introduction').scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth'}),350)};
 // Scroll reveal + progress
 const obs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});$$('.reveal').forEach(x=>obs.observe(x));
-// Optional generative soft instrumental: user-initiated only, never autoplayed.
-let audioCtx, playing=false, musicTimer, master, musicAudio=null, musicFadeTimer=0, musicPausedByVisibility=false, musicWasPlayingBeforeMic=false;
+// Prefer the configured local soundtrack; the generated instrumental is a fallback.
+let audioCtx, playing=false, musicTimer, master, musicAudio=null, musicFadeTimer=0, musicWasPlayingBeforeMic=false;
 function ensureMusic(){
  if(audioCtx)return;
  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
@@ -19,13 +19,14 @@ function updateMusicButton(){
  $('#music').classList.toggle('playing',playing);$('#music').innerHTML=playing?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14l11-7z"/></svg>';$('#music').setAttribute('aria-pressed',String(playing));$('#music').setAttribute('aria-label',playing?'Pause romantic music':'Play romantic music');
 }
 function pauseMusic(){if(!playing)return;playing=false;clearTimeout(musicTimer);clearInterval(musicFadeTimer);if(musicAudio){musicAudio.pause()}else if(audioCtx&&audioCtx.state==='running')audioCtx.suspend().catch(()=>{});updateMusicButton()}
-async function resumeMusic(){try{if(playing)return;if(window.LoveLetterContent?.musicPath){if(!musicAudio){musicAudio=new Audio(window.LoveLetterContent.musicPath);musicAudio.loop=true;musicAudio.preload='none';musicAudio.addEventListener('error',()=>{$('#music').title='The selected music file could not be loaded'})}musicAudio.volume=0;await musicAudio.play();playing=true;const started=performance.now();clearInterval(musicFadeTimer);musicFadeTimer=setInterval(()=>{if(!musicAudio||!playing){clearInterval(musicFadeTimer);return}const progress=Math.min(1,(performance.now()-started)/450);musicAudio.volume=.38*progress;if(progress>=1)clearInterval(musicFadeTimer)},30);updateMusicButton();return}ensureMusic();if(audioCtx.state==='suspended')await audioCtx.resume();playing=true;updateMusicButton();musicLoop()}catch(error){playing=false;updateMusicButton();$('#music').title='Audio is unavailable in this browser'}}
+async function resumeMusic(){try{if(playing)return;if(window.LoveLetterContent?.musicPath){if(!musicAudio){musicAudio=new Audio(window.LoveLetterContent.musicPath);musicAudio.loop=true;musicAudio.preload='auto';musicAudio.addEventListener('error',()=>{$('#music').title='The selected music file could not be loaded'})}musicAudio.volume=0;await musicAudio.play();playing=true;const started=performance.now();clearInterval(musicFadeTimer);musicFadeTimer=setInterval(()=>{if(!musicAudio||!playing){clearInterval(musicFadeTimer);return}const progress=Math.min(1,(performance.now()-started)/450);musicAudio.volume=.38*progress;if(progress>=1)clearInterval(musicFadeTimer)},30);updateMusicButton();return}ensureMusic();if(audioCtx.state==='suspended')await audioCtx.resume();playing=true;updateMusicButton();musicLoop()}catch(error){playing=false;updateMusicButton();$('#music').title='Audio is unavailable in this browser'}}
 window.addEventListener('birthday:voice-start',()=>{if(!playing)return;if(musicAudio)musicAudio.volume=.09;else if(master&&audioCtx)master.gain.setTargetAtTime(.08,audioCtx.currentTime,.3)});
 window.addEventListener('birthday:voice-end',()=>{if(!playing)return;if(musicAudio)musicAudio.volume=.38;else if(master&&audioCtx)master.gain.setTargetAtTime(.42,audioCtx.currentTime,.5)});
 $('#music').onclick=()=>{if(playing)pauseMusic();else resumeMusic()};
+// Try audible autoplay on load; browsers that block it will retry on the opening tap.
+resumeMusic();
 window.addEventListener('birthday:mic-start',()=>{musicWasPlayingBeforeMic=playing;if(playing)pauseMusic()});
-window.addEventListener('birthday:mic-end',event=>{if(!event.detail?.completed&&musicWasPlayingBeforeMic)resumeMusic();musicWasPlayingBeforeMic=false});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){musicPausedByVisibility=true;pauseMusic()}else if(!document.hidden&&musicPausedByVisibility){musicPausedByVisibility=false;resumeMusic()}});
+window.addEventListener('birthday:mic-end',()=>{if(musicWasPlayingBeforeMic)resumeMusic();musicWasPlayingBeforeMic=false});
 window.addEventListener('pagehide',()=>{pauseMusic();if(audioCtx&&audioCtx.state!=='closed')audioCtx.close().catch(()=>{});audioCtx=null;master=null});
 
 // Candles: the microphone module emits a real birthday:blow event; tap remains a graceful fallback.
