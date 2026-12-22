@@ -95,9 +95,27 @@
   }
 
   function createHeartParticles(count) {
-    const centerX = width / 2;
-    const centerY = height * (mobile ? 0.36 : 0.4);
-    const heartWidth = Math.min(width * (mobile ? 0.72 : 0.48), 470);
+    let centerX = width / 2;
+    let centerY = height * (mobile ? 0.36 : 0.4);
+    let heartWidth = Math.min(width * (mobile ? 0.72 : 0.48), 470);
+
+    // On phones the finale photo is portrait-oriented and sits below the chapter
+    // heading. Anchor the particle heart to that photo's layout position (relative
+    // to the finale section), not a fixed viewport percentage that crosses faces.
+    if (mobile) {
+      const finale = document.getElementById('finale');
+      const photo = finale?.querySelector('.final-photo');
+      const photoRect = photo?.getBoundingClientRect();
+      const finaleRect = finale?.getBoundingClientRect();
+      if (photoRect?.width && photoRect.height && finaleRect) {
+        centerX = clamp(photoRect.left - finaleRect.left + photoRect.width / 2, width * 0.3, width * 0.7);
+        centerY = clamp(photoRect.top - finaleRect.top + photoRect.height / 2, height * 0.18, height * 0.78);
+        // Heart height is approximately 1.06x its width; size it around the
+        // portrait frame with a little breathing room while keeping it on-screen.
+        heartWidth = Math.min(width * 0.9, Math.max(photoRect.width * 1.35, (photoRect.height + 24) / 1.06));
+      }
+    }
+
     const scale = heartWidth / 32;
     for (let i = 0; i < count; i += 1) {
       const angle = (i / count) * Math.PI * 2 + random(-0.025, 0.025);
