@@ -1,10 +1,10 @@
 # In Every Lifetime — A Birthday Love Letter to Jagan
 
-A mobile-first romantic keepsake for **Jagan**, made by **Samhitha**. The site remains a static HTML/CSS/JavaScript experience, preserving all five original photographs and the spirit of their captions while refining one awkward caption and the chapter pacing. It also retains the birthday interactions and adds a Telugu wedding-memory chapter, a longer letter, seven promises, a locally saved everyday-dream list, and printable/generatable husband-ship certificate keepsakes.
+A mobile-first romantic keepsake for **Jagan**, made by **Samhitha**. The site remains a static HTML/CSS/JavaScript experience, preserving all five original photographs and the spirit of their captions while refining one awkward caption and the chapter pacing. It also retains the birthday interactions and adds a longer letter, a locally saved everyday-dream list, and printable/generatable husband-ship certificate keepsakes.
 
 ## Personalize
 
-See [`PERSONALIZE.md`](PERSONALIZE.md) for the field-by-field editing guide. `assets/content.js` is the single content configuration: names, Telugu opening/signature, wish copy, wedding moments, admiration, notes, promises, ordinary-life dreams, optional media paths, wallpaper crop, and simple/together/long-distance finale mode. Wedding and birthday dates remain blank because none were supplied. Optional media paths remain empty unless you add genuine, permission-cleared local files. Only the five original couple photographs are present; no wedding-specific or uniform photo was supplied. The wallpaper and certificate are generated locally in the browser.
+See [`PERSONALIZE.md`](PERSONALIZE.md) for the field-by-field editing guide. `assets/content.js` is the single content configuration: names, Telugu opening, wish copy, admiration, notes, ordinary-life dreams, optional media paths, wallpaper crop, and simple/together/long-distance finale mode. Wedding and birthday dates remain blank because none were supplied. Optional media paths remain empty unless you add genuine, permission-cleared local files. Only the five original couple photographs are present; no wedding-specific or uniform photo was supplied. The wallpaper and certificate are generated locally in the browser.
 
 The 1200 × 630 social preview is `images/social-preview.png`. Before sharing, update the Open Graph/Twitter production origin in `index.html` to the actual deployed domain; the documented example hostname has not been deployed or verified.
 
