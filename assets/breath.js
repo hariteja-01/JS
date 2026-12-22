@@ -10,10 +10,9 @@
   };
 
   /**
-   * Adaptive, explainable breath-feature analyser.
-   * It deliberately combines amplitude, broadband spectral shape and temporal
-   * steadiness instead of treating one volume number as a universal threshold.
-   * This is a practical heuristic, not a claim of perfect classification.
+   * Adaptive mic analyser for deliberate exhalations and voiced breath cues
+   * such as “hu” or “uff”. It compares level with the learned room noise and
+   * requires a sustained onset, so one click or tap is not enough to trigger.
    */
   class BreathAnalyser {
     constructor(options = {}) {
@@ -113,29 +112,16 @@
       const meanRms = average('rms');
       const variance = frames.reduce((total, frame) => total + (frame.rms - meanRms) ** 2, 0) / count;
       const coefficientOfVariation = Math.sqrt(variance) / Math.max(meanRms, 0.0001);
-      const threshold = Math.max(0.024, this.noiseFloor * 3.15, this.noiseFloor + this.noiseStd * 3.4);
+      const threshold = Math.min(0.075, Math.max(0.009, this.noiseFloor * 2.7, this.noiseFloor + this.noiseStd * 2.8));
       const duration = now - candidate.start;
       const onset = candidate.peak / Math.max(this.noiseFloor, 0.001);
-      const centroid = average('centroid');
-      const flatness = average('flatness');
-      const lowRatio = average('lowRatio');
-      const highRatio = average('highRatio');
-      const zeroCrossingRate = average('zeroCrossingRate');
-      // Sustained broadband air remains comparatively even in shape and zero-crossing
-      // rate; syllables and taps are more variable over the same short window.
-      const zcrVariance = frames.reduce((total, frame) => total + (frame.zeroCrossingRate - zeroCrossingRate) ** 2, 0) / count;
-      const flatnessVariance = frames.reduce((total, frame) => total + (frame.flatness - flatness) ** 2, 0) / count;
-      const shapeSteady = Math.sqrt(zcrVariance) < 0.16 && Math.sqrt(flatnessVariance) < 0.18;
-
-      const sustained = duration >= 165 && count >= 5;
-      const sudden = onset >= 2.45 && candidate.peak > threshold * 1.18;
-      const steady = coefficientOfVariation < 0.92;
-      // Breath is naturally broadband. A sustained "Uff" is more even than speech,
-      // while still allowing modest microphone variation and noise suppression.
-      const broadband = flatness > 0.04 && (lowRatio > 0.08 || highRatio > 0.3) && highRatio < 0.9;
-      const tonal = flatness < 0.06 && highRatio < 0.2;
-      const speechLike = centroid < 75 || centroid > 4200 || highRatio > 0.9 || zeroCrossingRate > 0.62 || flatness < 0.012 || tonal;
-      const confirmed = sustained && sudden && steady && broadband && shapeSteady && !speechLike;
+      // A short spoken “hu” and an airy “uff” both contain a clear breath-like
+      // onset. Use a short active window plus relative-to-room onset, rather than
+      // rejecting voiced syllables by their spectral shape.
+      const sustained = duration >= 110 && count >= 4;
+      const sudden = onset >= 1.45 && candidate.peak > threshold * 1.08;
+      const steady = coefficientOfVariation < 1.8;
+      const confirmed = sustained && sudden && steady;
 
       if (confirmed) {
         this.triggered = true;
@@ -145,9 +131,7 @@
           strength: clamp((meanRms / threshold) / 4, 0.25, 1),
           duration,
           onset,
-          coefficientOfVariation,
-          centroid,
-          flatness
+          coefficientOfVariation
         };
       }
 
@@ -157,9 +141,7 @@
         level: clamp(meanRms / (threshold * 2.4), 0, 1),
         threshold,
         duration,
-        coefficientOfVariation,
-        centroid,
-        flatness
+        coefficientOfVariation
       };
     }
 
@@ -176,7 +158,7 @@
         return { state: 'calibrating', level: clamp(metrics.rms / 0.12, 0, 0.25), metrics };
       }
 
-      const threshold = Math.max(0.024, this.noiseFloor * 3.15, this.noiseFloor + this.noiseStd * 3.4);
+      const threshold = Math.min(0.075, Math.max(0.009, this.noiseFloor * 2.7, this.noiseFloor + this.noiseStd * 2.8));
       const sudden = metrics.rms > threshold && metrics.rms > Math.max(this.lastRms * 1.55, this.noiseFloor * 2.55);
       const clearlyBroadband = metrics.rms > threshold * 1.2 && metrics.flatness > 0.035 && metrics.centroid > 85 && metrics.centroid < 4200;
 
@@ -239,7 +221,7 @@
       status.textContent = 'Calibrating your microphone…';
     } else if (state === 'listening') {
       title.textContent = 'Now make a wish…';
-      help.textContent = 'Blow a gentle, steady “Uff” toward your phone.';
+      help.textContent = 'Blow a gentle, steady “Uff” toward your microphone.';
       status.textContent = 'Listening for your breath…';
     }
   }
@@ -331,7 +313,8 @@
   async function requestMicrophone() {
     try {
       return await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false }
+        // Raw mic input preserves soft exhalations that OS voice cleanup often removes.
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true }
       });
     } catch (error) {
       if (error && error.name === 'OverconstrainedError') return navigator.mediaDevices.getUserMedia({ audio: true });
@@ -393,7 +376,7 @@
     micButton.setAttribute('aria-busy', 'true');
     micButton.setAttribute('aria-pressed', 'true');
     title.textContent = 'A little breath, a little magic';
-    help.textContent = 'Allow microphone access, then blow a gentle “Uff” toward your phone.';
+    help.textContent = 'Allow microphone access, then make a gentle “hu” or “uff” sound toward your microphone.';
     status.textContent = 'Waiting for microphone permission…';
     setMeter(0);
     window.dispatchEvent(new CustomEvent('birthday:mic-start'));
