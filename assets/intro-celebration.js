@@ -3,7 +3,8 @@
 
   const overlay = document.getElementById('birthdayIntro');
   const canvas = document.getElementById('birthdayIntroConfetti');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const titleLines = ['Happiest Birthday,', 'My Dear Husband...'];
+  const title = overlay?.querySelector('.birthday-intro-title');
   const palette = ['#f4d58d', '#e8a0ae', '#fff8ee', '#c49a55', '#f3b8c4'];
   let frame = 0;
   let pieces = [];
@@ -49,13 +50,13 @@
   }
 
   function startConfetti() {
-    if (!canvas || reducedMotion.matches) return;
+    if (!canvas) return;
     context = canvas.getContext('2d');
     if (!context) return;
     resize();
-    pieces = Array.from({ length: Math.min(150, Math.max(90, Math.round(width / 4))) }, () => ({
+    pieces = Array.from({ length: Math.min(260, Math.max(150, Math.round(width / 5))) }, () => ({
       x: Math.random() * width,
-      y: -Math.random() * height * 0.45,
+      y: -Math.random() * Math.min(height * 0.18, 160),
       vx: (Math.random() - 0.5) * 3.2,
       vy: 2.3 + Math.random() * 5.2,
       w: 4 + Math.random() * 6,
@@ -68,8 +69,27 @@
     frame = requestAnimationFrame(animate);
   }
 
+  function prepareTitle() {
+    if (!title) return;
+    let characterIndex = 0;
+    titleLines.forEach((text, lineIndex) => {
+      const line = title.querySelectorAll('.birthday-intro-line')[lineIndex];
+      if (!line) return;
+      line.replaceChildren();
+      for (const character of text) {
+        const letter = document.createElement('span');
+        letter.className = 'birthday-intro-char';
+        letter.textContent = character === ' ' ? String.fromCharCode(160) : character;
+        letter.style.animationDelay = `${characterIndex * 45}ms`;
+        line.append(letter);
+        characterIndex += 1;
+      }
+    });
+  }
+
   function show() {
     if (!overlay) return Promise.resolve();
+    prepareTitle();
     clearTimeout(hideTimer);
     cancelAnimationFrame(frame);
     overlay.hidden = false;
