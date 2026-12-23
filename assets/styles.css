@@ -467,7 +467,6 @@ section>.initials{padding:0;border:0;border-radius:0;background:transparent;back
 @media(max-width:650px){.final-photo{width:min(200px,54vw);margin-block:8px 18px}}
 
 /* Final storytelling pass: a single thread through five acts, with no new chapter chrome. */
-.opening-greeting{display:flex;flex-direction:column;gap:2px;margin:0 auto 18px;color:#641e32;font:400 clamp(1rem,2.5vw,1.2rem)/1.35 'Noto Serif Telugu',serif}.opening-greeting span{opacity:0;animation:greeting-soft .35s ease forwards}.opening-greeting span:nth-child(2){animation-delay:.16s}.opening-greeting span:nth-child(3){animation-delay:.32s}.opening-greeting span:nth-child(4){animation-delay:.48s}@keyframes greeting-soft{to{opacity:1}}
 #opening .opening-copy h1{max-width:640px;margin-inline:auto}#opening .opening-copy .lead{max-width:580px;margin-bottom:10px;font-size:clamp(1.15rem,3vw,1.55rem)}#opening .opening-copy .small{color:#76545b;margin:0 0 20px}
 .newlywed-interlude{width:min(680px,100%);margin:34px auto 16px;padding:25px 0 25px 22px;border-left:1px solid #c49a55;text-align:left}
 .newlywed-interlude h3{font:500 clamp(1.4rem,3.2vw,2.1rem)/1.15 var(--serif);color:#351522;margin:0 0 16px}
@@ -514,10 +513,8 @@ section>.initials{padding:0;border:0;border-radius:0;background:transparent;back
 .wallpaper-copy .section-no{margin:0 0 10px;color:#e2c181;font-size:.62rem}
 .wallpaper-copy h3{font:500 clamp(1.7rem,4vw,2.7rem)/1.15 var(--serif);margin:0 0 10px;color:#fff8ee}
 .wallpaper-copy h3 .script{color:#ebc8c1}
-.wallpaper-copy>p:last-child{font:400 1rem/1.55 var(--sans);color:#d8d1c6}
-#wallpaperPreview{grid-column:2;grid-row:1 / span 3;display:block;width:min(190px,36vw);height:auto;aspect-ratio:9/20;object-fit:cover;border:5px solid #fff8ee;box-shadow:0 15px 45px rgba(0,0,0,.32);background:#351522}
-.wallpaper-instructions{grid-column:1;grid-row:2;font:400 .84rem/1.5 var(--sans);color:#d8d1c6;max-width:500px}
-#saveWallpaper{grid-column:1;grid-row:3;justify-self:start;color:#ebc8c1;min-height:44px;text-underline-offset:4px}
+#wallpaperPreview{grid-column:2;grid-row:1 / span 2;display:block;width:min(190px,36vw);height:auto;aspect-ratio:9/20;object-fit:cover;border:5px solid #fff8ee;box-shadow:0 15px 45px rgba(0,0,0,.32);background:#351522}
+#saveWallpaper{grid-column:1;grid-row:2;justify-self:start;display:grid;place-items:center;width:48px;height:48px;padding:0;color:#ebc8c1;min-height:44px;text-underline-offset:4px}.wallpaper-download-icon{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #finale .real-surprise{position:relative;z-index:3;width:min(520px,100%);margin:38px auto 0}
 .folded-last-note{min-height:48px;color:#f1d9bb;border-bottom:1px solid rgba(196,154,85,.5);padding:0 12px}
 #finalNoteContent{padding:22px 0 0;animation:note-arrive .45s ease both}
@@ -528,19 +525,16 @@ section>.initials{padding:0;border:0;border-radius:0;background:transparent;back
 .real-world-reveal p{margin:.4em auto;font:400 clamp(1.2rem,2.4vw,1.65rem)/1.55 var(--serif)}.real-world-reveal p:first-child{font-family:var(--script);font-size:2rem;color:#ebc8c1}
 @keyframes note-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:650px){
- .opening-greeting{font-size:clamp(.92rem,4.5vw,1.06rem);margin-bottom:10px}
  .newlywed-interlude{margin:24px auto 8px;padding:18px 0 18px 16px}
  .newlywed-interlude ul{gap:7px}
  #hero .hero-qualities{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 12px}
  #hero .hero-love{margin:26px auto 34px}#hero .hero-essential{margin-bottom:34px}
  .keepsake-actions{margin:26px auto 52px;gap:12px}
  .wallpaper-keepsake{width:min(100%,34rem);grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;row-gap:clamp(10px,3vw,16px)}
- .wallpaper-copy,.wallpaper-instructions{grid-column:1;grid-row:auto;width:100%;min-width:0}
+ .wallpaper-copy{grid-column:1;grid-row:auto;width:100%;min-width:0}
  .wallpaper-copy .section-no{max-width:30ch;margin:0 auto 10px;line-height:1.5;overflow-wrap:anywhere}
  .wallpaper-copy h3{max-width:18ch;margin:0 auto 10px;text-wrap:balance}
- .wallpaper-copy>p:last-child{max-width:30ch;margin:0 auto;overflow-wrap:anywhere}
  #wallpaperPreview{grid-column:1;grid-row:auto;width:min(168px,46vw);max-width:100%}
- .wallpaper-instructions{max-width:32ch;margin:0 auto;overflow-wrap:anywhere}
  #saveWallpaper{grid-column:1;grid-row:auto;justify-self:center;max-width:100%;padding-inline:10px;text-align:center}
  .privilege-addendum ul{columns:1}
 }
@@ -554,7 +548,6 @@ section>.initials{padding:0;border:0;border-radius:0;background:transparent;back
  #letterModal .letter-paper>p,#letterModal .letter-paper>h3,#letterModal .letter-paper>.signature{break-inside:avoid}
  #letterModal .letter-paper .letter-ps{font-family:'Noto Serif Telugu',serif!important}
 }
-@media(prefers-reduced-motion:reduce){.opening-greeting span{opacity:1;animation:none}}
 
 /* Preserve an independent scroll surface while the page behind the letter is locked. */
 .letter-modal .letter-paper{min-height:0;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}

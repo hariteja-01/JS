@@ -5,11 +5,10 @@ The site is plain HTML, CSS, and browser JavaScript. There is no build step. Sta
 ## Safe, quick edits
 
 - `husband`, `wife`, `teluguSignature`: names/signature used across the story and keepsakes.
-- `openingLines`: four short Telugu opening lines. Keep them in the same order; Telugu is rendered with the bundled local font.
 - `cakePrompt`, `cakeWish`, `cakePostscript`: the wish interaction copy.
 - `reasonTitles`, `loveReasons`, `notes`, `balloonSecrets`, `dreams`: edit freely; retain one reason per title if you want the existing layout and labels to match.
 - `finalSurpriseMode`: `simple` (the default), `together`, or `long-distance`. The mode only changes the final invitation text; it does not assume where either person is.
-- `wallpaperPhotoPath`, `wallpaperFocalPoint`, `wallpaperCaption`: select one of the existing local photographs, tune the crop (`"50% 42%"`), and edit its short line. The generated 1440 × 3200 JPEG is made locally in the browser; images are not uploaded.
+- `wallpaperPhotoPath`, `wallpaperFocalPoint`: select one of the existing local photographs and tune the crop (`"50% 42%"`). The generated 1440 × 3200 JPEG is made locally in the browser; images are not uploaded.
 - `photos`: the five existing local photographs, their captions, accessible descriptions, and focal points. Keep accurate descriptions and do not describe details that are not visible.
 - `musicPath`, `voiceNotePath`, `birthdayVideoPath`, `handwrittenLetterPath`: optional **real, locally stored, permission-cleared** files. Leave each as an empty string if absent. The page does not synthesize or upload personal voices and does not bundle music. Audio/video playback begins only after the visitor presses the media controls.
 
@@ -18,7 +17,7 @@ Dates remain blank unless you provide them. No employer, profession, shared trad
 ## Keepsakes and final reveal
 
 - “Print certificate” opens the browser print dialog with the certificate selected; choose **Save to PDF** there for a PDF copy. “Save certificate image” creates a personalized PNG locally.
-- “Open full-size wallpaper” prepares a local 1440 × 3200 image. Save it from the opened tab (or use its download link).
+- The wallpaper download control prepares a local 1440 × 3200 image. Save it from the opened tab (or use its download link).
 - The letter’s **Print** action likewise lets you print or save the letter as a PDF.
 - The folded final note appears after the celebration stage completes. It is intentionally progressive and skippable by simply scrolling past it. The default final prompt is a simple real-world hug invitation.
 
