@@ -509,8 +509,8 @@ section>.initials{padding:0;border:0;border-radius:0;background:transparent;back
 .privilege-addendum>p{font:italic .95rem var(--serif);text-align:center;color:#684c4e}
 .keepsake-actions{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;margin:30px auto 70px}
 #voucher .keepsake-actions .btn.ghost{background:transparent;color:#fff8ee;border-color:rgba(226,193,129,.65)}
+.icon-action{display:grid;place-items:center;width:50px;height:50px;padding:0;border:1px solid rgba(226,193,129,.45);color:#ebc8c1}.icon-action svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .wallpaper-keepsake{width:min(920px,100%);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(24px,7vw,90px);row-gap:14px;margin:0 auto;text-align:left;color:#fff8ee}
-.wallpaper-copy .section-no{margin:0 0 10px;color:#e2c181;font-size:.62rem}
 .wallpaper-copy h3{font:500 clamp(1.7rem,4vw,2.7rem)/1.15 var(--serif);margin:0 0 10px;color:#fff8ee}
 .wallpaper-copy h3 .script{color:#ebc8c1}
 #wallpaperPreview{grid-column:2;grid-row:1 / span 2;display:block;width:min(190px,36vw);height:auto;aspect-ratio:9/20;object-fit:cover;border:5px solid #fff8ee;box-shadow:0 15px 45px rgba(0,0,0,.32);background:#351522}
@@ -532,7 +532,6 @@ section>.initials{padding:0;border:0;border-radius:0;background:transparent;back
  .keepsake-actions{margin:26px auto 52px;gap:12px}
  .wallpaper-keepsake{width:min(100%,34rem);grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;row-gap:clamp(10px,3vw,16px)}
  .wallpaper-copy{grid-column:1;grid-row:auto;width:100%;min-width:0}
- .wallpaper-copy .section-no{max-width:30ch;margin:0 auto 10px;line-height:1.5;overflow-wrap:anywhere}
  .wallpaper-copy h3{max-width:18ch;margin:0 auto 10px;text-wrap:balance}
  #wallpaperPreview{grid-column:1;grid-row:auto;width:min(168px,46vw);max-width:100%}
  #saveWallpaper{grid-column:1;grid-row:auto;justify-self:center;max-width:100%;padding-inline:10px;text-align:center}

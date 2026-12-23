@@ -16,7 +16,7 @@ Dates remain blank unless you provide them. No employer, profession, shared trad
 
 ## Keepsakes and final reveal
 
-- “Print certificate” opens the browser print dialog with the certificate selected; choose **Save to PDF** there for a PDF copy. “Save certificate image” creates a personalized PNG locally.
+- The printer-icon control opens the browser print dialog with the certificate selected; choose **Save to PDF** there for a PDF copy. “Save certificate image” creates a personalized PNG locally.
 - The wallpaper download control prepares a local 1440 × 3200 image. Save it from the opened tab (or use its download link).
 - The letter’s **Print** action likewise lets you print or save the letter as a PDF.
 - The folded final note appears after the celebration stage completes. It is intentionally progressive and skippable by simply scrolling past it. The default final prompt is a simple real-world hug invitation.
