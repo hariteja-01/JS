@@ -6,7 +6,7 @@ $('#openSurprise').onclick=()=>{const opening=$('#opening');if(opening.classList
 // Scroll reveal + progress
 const obs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});$$('.reveal').forEach(x=>obs.observe(x));
 // Prefer the configured local soundtrack; the generated instrumental is a fallback.
-let audioCtx, playing=false, musicTimer, master, musicAudio=null, musicFadeTimer=0, musicWasPlayingBeforeMic=false, surpriseOpened=false;
+let audioCtx, playing=false, musicTimer, master, musicAudio=null, musicFadeTimer=0, musicWasPlayingBeforeMic=false, surpriseOpened=false, musicWanted=false, musicResumeAfterBlow=false, candleBlowComplete=false, musicRequestVersion=0;
 function ensureMusic(){
  if(audioCtx)return;
  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
@@ -18,13 +18,13 @@ function musicLoop(){if(!playing)return;const now=audioCtx.currentTime,seq=[[261
 function updateMusicButton(){
  $('#music').classList.toggle('playing',playing);$('#music').innerHTML=playing?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14l11-7z"/></svg>';$('#music').setAttribute('aria-pressed',String(playing));$('#music').setAttribute('aria-label',playing?'Pause romantic music':'Play romantic music');
 }
-function pauseMusic(){if(!playing)return;playing=false;clearTimeout(musicTimer);clearInterval(musicFadeTimer);if(musicAudio){musicAudio.pause()}else if(audioCtx&&audioCtx.state==='running')audioCtx.suspend().catch(()=>{});updateMusicButton()}
-async function resumeMusic(){try{if(!surpriseOpened||playing)return;if(window.LoveLetterContent?.musicPath){if(!musicAudio){musicAudio=new Audio(window.LoveLetterContent.musicPath);musicAudio.loop=true;musicAudio.preload='auto';musicAudio.addEventListener('error',()=>{$('#music').title='The selected music file could not be loaded'})}musicAudio.volume=0;await musicAudio.play();playing=true;const started=performance.now();clearInterval(musicFadeTimer);musicFadeTimer=setInterval(()=>{if(!musicAudio||!playing){clearInterval(musicFadeTimer);return}const progress=Math.min(1,(performance.now()-started)/450);musicAudio.volume=.38*progress;if(progress>=1)clearInterval(musicFadeTimer)},30);updateMusicButton();return}ensureMusic();if(audioCtx.state==='suspended')await audioCtx.resume();playing=true;updateMusicButton();musicLoop()}catch(error){playing=false;updateMusicButton();$('#music').title='Audio is unavailable in this browser'}}
+function pauseMusic(preserveRequest=false){musicRequestVersion+=1;if(!preserveRequest){musicWanted=false;musicResumeAfterBlow=false;musicWasPlayingBeforeMic=false}playing=false;clearTimeout(musicTimer);clearInterval(musicFadeTimer);if(musicAudio){musicAudio.pause()}else if(audioCtx&&audioCtx.state==='running')audioCtx.suspend().catch(()=>{});updateMusicButton()}
+async function resumeMusic(){if(!surpriseOpened)return;musicWanted=true;if(playing)return;const request=++musicRequestVersion;try{if(window.LoveLetterContent?.musicPath){if(!musicAudio){musicAudio=new Audio(window.LoveLetterContent.musicPath);musicAudio.loop=true;musicAudio.preload='auto';musicAudio.addEventListener('error',()=>{$('#music').title='The selected music file could not be loaded'})}musicAudio.volume=0;await musicAudio.play();if(request!==musicRequestVersion)return;playing=true;const started=performance.now();clearInterval(musicFadeTimer);musicFadeTimer=setInterval(()=>{if(!musicAudio||!playing){clearInterval(musicFadeTimer);return}const progress=Math.min(1,(performance.now()-started)/450);musicAudio.volume=.38*progress;if(progress>=1)clearInterval(musicFadeTimer)},30);updateMusicButton();return}ensureMusic();if(audioCtx.state==='suspended')await audioCtx.resume();if(request!==musicRequestVersion)return;playing=true;updateMusicButton();musicLoop()}catch(error){if(request!==musicRequestVersion)return;playing=false;updateMusicButton();$('#music').title='Audio is unavailable in this browser'}}
 window.addEventListener('birthday:voice-start',()=>{if(!playing)return;if(musicAudio)musicAudio.volume=.09;else if(master&&audioCtx)master.gain.setTargetAtTime(.08,audioCtx.currentTime,.3)});
 window.addEventListener('birthday:voice-end',()=>{if(!playing)return;if(musicAudio)musicAudio.volume=.38;else if(master&&audioCtx)master.gain.setTargetAtTime(.42,audioCtx.currentTime,.5)});
 $('#music').onclick=()=>{if(!surpriseOpened)return;if(playing)pauseMusic();else resumeMusic()};
-window.addEventListener('birthday:mic-start',()=>{musicWasPlayingBeforeMic=playing;if(playing)pauseMusic()});
-window.addEventListener('birthday:mic-end',()=>{if(musicWasPlayingBeforeMic)resumeMusic();musicWasPlayingBeforeMic=false});
+window.addEventListener('birthday:mic-start',()=>{musicWasPlayingBeforeMic=musicWanted;if(musicWanted)pauseMusic(true)});
+window.addEventListener('birthday:mic-end',event=>{if(musicWasPlayingBeforeMic){if(event.detail?.completed){if(candleBlowComplete)resumeMusic();else musicResumeAfterBlow=true}else{musicResumeAfterBlow=false;resumeMusic()}}musicWasPlayingBeforeMic=false});
 window.addEventListener('pagehide',()=>{pauseMusic();if(audioCtx&&audioCtx.state!=='closed')audioCtx.close().catch(()=>{});audioCtx=null;master=null});
 
 // Candles: the microphone module emits a real birthday:blow event; tap remains a graceful fallback.
@@ -70,10 +70,12 @@ function updateSmoke(now){
 }
 function extinguishCandle(candle){if(!candle||candle.classList.contains('is-out'))return;candle.classList.add('is-out');spawnSmoke(candle)}
 function completeBlow(){
+ candleBlowComplete=true;
  $('#cake').classList.add('out');$('#wish').classList.add('show');$('#wish').setAttribute('aria-hidden','false');$('#tellWish').hidden=false;$('#micStatus').textContent='Your wish is on its way.';sparkleWish();
+ if(musicResumeAfterBlow){musicResumeAfterBlow=false;musicWasPlayingBeforeMic=false;resumeMusic()}
 }
 function blow(source='tap'){
- if(blown)return;blown=true;pauseMusic();$('#cake').classList.add('breathing');document.body.classList.add('wish-made');$('#micStatus').textContent='Your wish is on its way ✨';$('#micBlow').disabled=true;$('#tapBlow').disabled=true;
+ if(blown)return;blown=true;candleBlowComplete=false;if(musicWanted){musicResumeAfterBlow=true;pauseMusic(true)}$('#cake').classList.add('breathing');document.body.classList.add('wish-made');$('#micStatus').textContent='Your wish is on its way ✨';$('#micBlow').disabled=true;$('#tapBlow').disabled=true;
  const candles=$$('#cake .candle');
  if(reducedMotion.matches){candles.forEach((candle,index)=>candleOutTimers.push(setTimeout(()=>extinguishCandle(candle),index*90)));completeBlow();return}
  clearTimeout(blowTimeout);candles.forEach((candle,index)=>candleOutTimers.push(setTimeout(()=>extinguishCandle(candle),1060+index*110)));blowTimeout=setTimeout(completeBlow,1450);
